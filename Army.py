@@ -18,11 +18,11 @@ class Army:
         self.hp = hp
         self.armor = armor
         self.damage = damage
-        self.speed = 1
+        self.speed = speed
 
 class Infantry(Army):
     def __init__(self, img):
-        super().__init__(img, price = 120, hp = 800, armor = 10, damage = 1, speed = 1)
+        super().__init__(img, price = 120, hp = 800, armor = 10, damage = 1, speed = 5)
     
     def FindWay(self, startx, starty, goalx, goaly):
         visited = set()

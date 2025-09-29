@@ -45,6 +45,8 @@ for x in range(0, WIDTH, CELL_W):
 for y in range(0, HEIGHT, CELL_H):
     pg.draw.line(grid_surface, BLACK, (0, y), (WIDTH, y))
 
+
+
 while True:
     display.fill(WHITE)
     display.blit(grid_surface, (0, 0))
@@ -83,3 +85,4 @@ while True:
 
     pg.display.update()
     fpsclock.tick(fps)
+
