@@ -31,7 +31,7 @@ infan = Infantry(img)
 
 path = infan.FindWay(*start_pos, *goal_pos)
 if not path:
-    print("Không tìm thấy đường đi")
+    print("No Way")
     sys.exit()
 
 player_pos = list(path[0])

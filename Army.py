@@ -1,3 +1,4 @@
+import heapq
 def ListNeighbor(node):
     tup1 = (node[0] + 10, node[1])
     tup2 = (node[0] + 10, node[1] - 10)
@@ -33,7 +34,7 @@ class Infantry(Army):
             if node[0] < 0 or node[1] < 0:
                 continue
             if node not in visited:
-                print(node)
+                #print(node)
                 if node == tupn:
                     return path
                 visited.add(node)
@@ -46,7 +47,31 @@ class Commander(Army):
         super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 1)
     
     def FindWay(self, startx, starty, goalx, goaly):
-        
-                
+        visited = set()
+        tup0 = (startx, starty)
+        tupn = (goalx, goaly)
+        priority = [(0, tup0, [tup0])]
+        while priority:
+            heapq.heapify(priority)
+            (length, node, path) = heapq.heappop(priority)
+            if node[0] < 0 or node[1] < 0:
+                continue
+            if node not in visited:
+                if node == tupn:
+                    return path
+                visited.add(node)
+                for i in ListNeighbor(node):
+                    dx = goalx - i[0]
+                    dy = goaly - i[1] 
+                    priority.append((length + (dx**2 + dy**2)**0.5, i, path + [i]))
+        return None
+
+#class Scout(Army):
+    #def __init__(self, img):
+        #super().__init__(img, price = 90, hp = 600, armor = 5, damage = 1, speed = 2)
+    
+    #def FindWay(self, startx, starty, goalx, goaly):
+
+
 
 
