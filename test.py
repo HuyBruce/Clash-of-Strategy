@@ -135,16 +135,16 @@ downRight = [(17, 17),(12, 15),(11, 11),(8, 10),(15, 10)]
 stone = [(10, 3),(15, 3),(16, 12),(2, 6),(2, 7),(2, 17),(5, 8)]
 door = [(10, 11), (8, 9)]
 
-path1 = infan.FindWay(19, 0, 7, 9, block)
+path1 = infan.FindWay(0, 0, 7, 9, block)
 infan.SetPath(path1,MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path2 = command.FindWay(19, 0, 7, 9, block)
+path2 = command.FindWay(0, 0, 7, 9, block)
 command.SetPath(path2, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path3 = scout.FindWay(19, 0, 7, 9, block)
+path3 = scout.FindWay(0, 0, 7, 9, block)
 scout.SetPath(path3, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path4 = crazy.FindWay(19, 0, 7, 9, block)
+path4 = crazy.FindWay(0, 0, 7, 9, block)
 crazy.SetPath(path4, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 while True:
     display.fill(WHITE)

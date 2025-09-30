@@ -167,7 +167,7 @@ class Crazy(Army):
             tupn = (goalx, goaly)
             stake = [(tup0, [tup0], 0)]
             while stake:
-                (node, path, depth) = stake.pop()
+                (node, path, depth) = stake.pop(0)
                 if node[0] < 0 or node[1] < 0:
                     continue
                 if node in banWay:
