@@ -26,6 +26,3 @@ for j in block:
         print((i, k), ", ", end="")
     k+=1
 
-        
-        
-

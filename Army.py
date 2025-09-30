@@ -1,5 +1,4 @@
 import heapq
-
 def ListNeighbor(node):
     tup1 = (node[0] + 1, node[1])
     tup2 = (node[0], node[1] + 1)

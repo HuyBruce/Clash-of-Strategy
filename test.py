@@ -90,7 +90,10 @@ block = [(2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (8, 2), (9, 2), (10, 2), (11, 2
          (6, 17) , (7, 17) , (8, 17) , (9, 17) , (10, 17) , (12, 17) , (13, 17) , (14, 17) , (16, 17) , (17, 17) , 
          ]
 
-block1 = [
+vertical= [(3, 2), (4, 2), (5, 2), (6, 2),(8, 2), (9, 2), (11, 2), (13, 2), (14, 2), (16, 2), (3, 4) ,(7, 4) , (8, 4) ,(11, 4), 
+           (12, 4) , (13, 4) , (14, 4), (9, 4) ,(5, 8) ,(9, 8) , (10, 8), (7, 8) ,(7, 10), (14, 10), (10, 11), (12, 12), (13, 12), (16, 12),
+           (13, 14) ,(7, 15), (10, 15) , (11, 15) ,(4, 17) , (5, 17), (6, 17) , (7, 17) , (8, 17) , (9, 17) , (10, 17) ,(12, 17) , 
+           (13, 17) , (14, 17) , (16, 17),(8, 6) , (9, 6) ,(11, 6) , (12, 6)
     
 ]
 
@@ -109,11 +112,15 @@ while True:
                 draw_tile(display, tile1, i, j)
 
     for i in block:
-        draw_tile(display, tile2, i[0], i[1])
+        if i not in vertical:
+            draw_tile(display, tile2, i[0], i[1])
+    for i in vertical:
+        draw_tile(display, tile3, i[0], i[1])
+
     
    
 
-    infan.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+    #infan.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
     if selected_center:
         pg.draw.circle(display, RED, (selected_center[0] + MARGIN_X, selected_center[1] + MARGIN_Y), 5)
