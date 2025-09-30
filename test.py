@@ -21,6 +21,7 @@ display = pg.display.set_mode((WIN_W, WIN_H))
 pg.display.set_caption("Clash of Clans shopee")
 
 tileset = pg.image.load("FinalExamAI2025/img/a.png").convert_alpha()
+#Neu loi thi xoa FinalExamAI2025/ thay bang duong dan khac
 
 TILE_W, TILE_H = 32, 32
 
