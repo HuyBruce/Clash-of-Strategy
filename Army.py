@@ -18,7 +18,7 @@ class Army:
         self.target_index = 0
         self.pixel_pos = None    
 
-    def FindWay(self, start_row, start_col, goal_row, goal_col):
+    def FindWay(self, start_row, start_col, goal_row, goal_col, banWay):
         return None
 
     def Move(self, display, offset_x, offset_y, cell_w, cell_h):
@@ -74,9 +74,9 @@ class Army:
 
 class Infantry(Army):
     def __init__(self, img):
-        super().__init__(img, price=120, hp=800, armor=10, damage=1, speed=5)
+        super().__init__(img, price=120, hp=800, armor=10, damage=1, speed=4)
 
-    def FindWay(self, startx, starty, goalx, goaly):
+    def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
         tup0 = (startx, starty)
         tupn = (goalx, goaly)
@@ -85,20 +85,24 @@ class Infantry(Army):
             node, path = queue.pop(0)
             if node[0] < 0 or node[1] < 0:
                 continue
-            if node not in visited:
-                if node == tupn:
-                    return path
-                visited.add(node)
-                for i in ListNeighbor(node):
-                    queue.append((i, path + [i]))
+            if node in banWay:
+                continue
+            if node in visited:
+                continue
+            visited.add(node)
+            if node == tupn:
+                return path
+            for neighbor in ListNeighbor(node):
+                if neighbor not in visited and neighbor not in banWay:
+                    queue.append((neighbor, path + [neighbor]))
         return None
 
 
 class Commander(Army):
     def __init__(self, img):
-        super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 1)
+        super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 4)
     
-    def FindWay(self, startx, starty, goalx, goaly):
+    def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
         tup0 = (startx, starty)
         tupn = (goalx, goaly)
@@ -110,21 +114,24 @@ class Commander(Army):
             (lenghth, step, node, path) = heapq.heappop(priority)
             if node[0] < 0 or node[1] < 0:
                 continue
-            if node not in visited:
-                if node == tupn:
-                    return path
-                visited.add(node)
-                for i in ListNeighbor(node):
-                    dx = goalx - i[0]
-                    dy = goaly - i[1] 
-                    priority.append((step + 1 + (dx**2 + dy**2)**0.5,step + 1, i, path + [i]))
+            if node in banWay:
+                continue
+            if node in visited:
+                continue
+            if node == tupn:
+                return path
+            visited.add(node)
+            for i in ListNeighbor(node):
+                dx = goalx - i[0]
+                dy = goaly - i[1] 
+                priority.append((step + 1 + (dx**2 + dy**2)**0.5,step + 1, i, path + [i]))
         return None
 
 class Scout(Army):
     def __init__(self, img):
-        super().__init__(img, price = 90, hp = 600, armor = 5, damage = 1, speed = 2)
+        super().__init__(img, price = 90, hp = 600, armor = 5, damage = 1, speed = 4)
     
-    def FindWay(self, startx, starty, goalx, goaly):
+    def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
         tup0 = (startx, starty)
         tupn = (goalx, goaly)
@@ -133,21 +140,26 @@ class Scout(Army):
         while priority:
             heapq.heapify(priority)
             (dis, node, path) = heapq.heappop(priority)
-            if node not in visited:
-                if node == tupn:
-                    return path
-                visited.add(node)
-                for i in ListNeighbor(node):
-                    dx = goalx - i[0]
-                    dy = goaly - i[1]
-                    priority.append((dx** + dy**2)**0.5, i, path + [i])
+            if node[0] < 0 or node[1] < 0:
+                continue
+            if node in banWay:
+                continue
+            if node in visited:
+                continue
+            if node == tupn:
+                return path
+            visited.add(node)
+            for i in ListNeighbor(node):
+                dx = goalx - i[0]
+                dy = goaly - i[1]
+                priority.append(((dx**2 + dy**2)**0.5, i, path + [i]))
         return None
 
 class Crazy(Army):
     def __init__(self, img):
         super().__init__(img, price = 60, hp = 700, armor = 5, damage = 1, speed = 4)
     
-    def FindWay(self, startx, starty, goalx, goaly):
+    def FindWay(self, startx, starty, goalx, goaly, banWay):
         limit = 0
         while True:
             visited = set()
@@ -156,13 +168,18 @@ class Crazy(Army):
             stake = [(tup0, [tup0], 0)]
             while stake:
                 (node, path, depth) = stake.pop()
-                if node not in visited:
-                    if node == tupn:
-                        return path
-                    visited.add(node)
-                    if depth < int(limit): 
-                        for i in ListNeighbor(node):
-                            stake.append((i, path + [i], depth + 1))
+                if node[0] < 0 or node[1] < 0:
+                    continue
+                if node in banWay:
+                    continue
+                if node in visited:
+                    continue
+                if node == tupn:
+                    return path
+                visited.add(node)
+                if depth < int(limit): 
+                    for i in ListNeighbor(node):
+                        stake.append((i, path + [i], depth + 1))
             limit += 1
 
 
