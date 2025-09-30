@@ -102,10 +102,12 @@ class Commander(Army):
         visited = set()
         tup0 = (startx, starty)
         tupn = (goalx, goaly)
-        priority = [(0, tup0, [tup0])]
+        dx = goalx - startx
+        dy = goaly - starty
+        priority = [((dx**2 + dy**2)**0.5, 0, tup0, [tup0])]
         while priority:
             heapq.heapify(priority)
-            (length, node, path) = heapq.heappop(priority)
+            (lenghth, step, node, path) = heapq.heappop(priority)
             if node[0] < 0 or node[1] < 0:
                 continue
             if node not in visited:
@@ -115,7 +117,7 @@ class Commander(Army):
                 for i in ListNeighbor(node):
                     dx = goalx - i[0]
                     dy = goaly - i[1] 
-                    priority.append((length + (dx**2 + dy**2)**0.5, i, path + [i]))
+                    priority.append((step + 1 + (dx**2 + dy**2)**0.5,step + 1, i, path + [i]))
         return None
 
 class Scout(Army):
