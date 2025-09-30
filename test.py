@@ -32,10 +32,6 @@ fps = 60
 selected_center = None
 
 def get_tile_image(tile_x, tile_y, scale=(CELL_W, CELL_H)):
-    """
-    Trả về Surface của tile tại (tile_x, tile_y) trong tileset.
-    Nếu scale=(w,h) thì scale về kích thước mong muốn (mặc định = 1 ô).
-    """
     rect = pg.Rect(tile_x * TILE_W, tile_y * TILE_H, TILE_W, TILE_H)
     tile = pg.Surface((TILE_W, TILE_H), pg.SRCALPHA)
     tile.blit(tileset, (0, 0), rect)
@@ -46,13 +42,11 @@ def get_tile_image(tile_x, tile_y, scale=(CELL_W, CELL_H)):
     return tile
 
 def grid_to_pixel(row, col):
-    """Chuyển từ tọa độ ô (row, col) sang tọa độ tâm pixel (x, y)."""
     x = col * CELL_W + CELL_W // 2 + MARGIN_X
     y = row * CELL_H + CELL_H // 2 + MARGIN_Y
     return (x, y)
 
 def draw_tile(display, tile, row, col):
-    """Vẽ tile tại ô (row, col) trên bản đồ."""
     center_x, center_y = grid_to_pixel(row, col)
     rect = tile.get_rect(center=(center_x, center_y))
     display.blit(tile, rect)

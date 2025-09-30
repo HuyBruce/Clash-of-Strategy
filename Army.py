@@ -157,7 +157,7 @@ class Scout(Army):
 
 class Crazy(Army):
     def __init__(self, img):
-        super().__init__(img, price = 60, hp = 700, armor = 5, damage = 1, speed = 4)
+        super().__init__(img, price = 60, hp = 700, armor = 5, damage = 1, speed = 8)
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         limit = 0
