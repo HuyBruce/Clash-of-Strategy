@@ -136,16 +136,16 @@ defender1 = [(3, 3), (9, 3), (14, 3), (16, 11),(16, 13)]
 defender2 = [(14, 9), (7, 7), (5, 7)]
 defender3 = [(7, 9), (10, 12), (7, 11)]
 
-path1 = infan.FindWay(0, 0, 7, 9, block)
+path1 = infan.FindWay(19, 0, 7, 9, block)
 infan.SetPath(path1,MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path2 = command.FindWay(0, 0, 7, 9, block)
+path2 = command.FindWay(19, 0, 7, 9, block)
 command.SetPath(path2, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path3 = scout.FindWay(0, 0, 7, 9, block)
+path3 = scout.FindWay(19, 0, 7, 9, block)
 scout.SetPath(path3, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path4 = crazy.FindWay(0, 0, 7, 9, block)
+path4 = crazy.FindWay(19, 0, 7, 9, block)
 crazy.SetPath(path4, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 while True:
     display.fill(WHITE)

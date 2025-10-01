@@ -100,7 +100,7 @@ class Infantry(Army):
 
 class Commander(Army):
     def __init__(self, img):
-        super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 1)
+        super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 5)
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
