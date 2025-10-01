@@ -1,6 +1,6 @@
 import pygame
 import os
-
+import time
 class Army:
     def __init__(self, price, hp, armor, damage, speed):
         # Thông số
@@ -9,7 +9,7 @@ class Army:
         self.armor = armor
         self.damage = damage
         self.speed = speed
-
+        self.die = False
         # Frames chia theo trạng thái
         self.frames = {
             "move_r": [], "move_l": [],
@@ -28,8 +28,9 @@ class Army:
         self.target_index = 0
         self.pixel_pos = None
 
+        self.last_damage_time = 0
     # Load frames cho một trạng thái
-    def GetFrames(self, action, link, frame_count, size=(80,80), frame_delay=5):
+    def GetFrames(self, action, link, frame_count, size=(100,100), frame_delay=5):
         """
         action: "move", "attack", "die"
         link: folder chứa các frame (0.png, 1.png, ...)
@@ -126,6 +127,7 @@ class Army:
             )
 
         self.DrawFrame(display, self.pixel_pos, cell_w, cell_h)
+       
 
     def Attack(self, display, pos, cell_w, cell_h):
         self.SetState("attack")
@@ -134,6 +136,8 @@ class Army:
     def Die(self, display, pos, cell_w, cell_h):
         self.SetState("die")
         self.DrawFrame(display, pos, cell_w, cell_h)
+        if self.current_frame == len(self.frames[f"die_{'r' if self.facing_right else 'l'}"]) - 1:
+            self.die = True
 
     def SetPath(self, path, offset_x, offset_y, cell_w, cell_h):
         if path:

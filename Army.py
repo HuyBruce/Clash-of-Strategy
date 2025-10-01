@@ -8,7 +8,7 @@ def ListNeighbor(node):
     return [tup1, tup2, tup3, tup4]
 class Infantry(Soldier.Army):
     def __init__(self):
-        super().__init__( price=120, hp=800, armor=10, damage=1, speed=2)
+        super().__init__( price=120, hp=800, armor=50, damage=1, speed=1)
 
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -32,6 +32,7 @@ class Infantry(Soldier.Army):
             visited.add(node)
 
             if node == nearest_goal:
+                path.pop()
                 return path
 
             for neighbor in ListNeighbor(node):  
@@ -44,7 +45,7 @@ class Infantry(Soldier.Army):
 
 class Commander(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 170, hp = 900, armor = 15, damage = 2, speed = 5)
+        super().__init__( price = 170, hp = 900, armor = 15, damage = 2, speed = 1)
     
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -68,6 +69,7 @@ class Commander(Soldier.Army):
             if node in visited:
                 continue
             if node == nearest_goal:
+                path.pop()
                 return path
 
             visited.add(node)
@@ -81,7 +83,7 @@ class Commander(Soldier.Army):
 
 class Scout(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 90, hp = 600, armor = 5, damage = 1, speed = 3)
+        super().__init__( price = 90, hp = 600, armor = 5, damage = 1, speed = 1)
     
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -105,6 +107,7 @@ class Scout(Soldier.Army):
             if node in visited:
                 continue
             if node == nearest_goal:
+                path.pop()
                 return path
 
             visited.add(node)
@@ -117,7 +120,7 @@ class Scout(Soldier.Army):
 
 class Crazy(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 60, hp = 700, armor = 5, damage = 1, speed = 4)
+        super().__init__( price = 60, hp = 700, armor = 5, damage = 1, speed = 1)
         
     
     def FindWay(self, startx, starty, listGoal, banWay):
