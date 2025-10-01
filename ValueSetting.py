@@ -1,0 +1,7 @@
+MAP_W, MAP_H = 1000, 1000
+ROWS, COLS = 20, 20
+CELL_W, CELL_H = MAP_W // COLS, MAP_H // ROWS  
+
+WIN_W, WIN_H = 2000, 1100
+MARGIN_X = (WIN_W - MAP_W) // 2   # = 500
+MARGIN_Y = (WIN_H - MAP_H) // 2   # = 50

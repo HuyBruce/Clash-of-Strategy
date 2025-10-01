@@ -1,3 +1,12 @@
-import random
-a = random.randint(1,3)
-print(a)
+from PosSetting import *
+from test2 import *
+
+print("before")
+
+print(block)
+
+test()
+
+print("after")
+
+print(block)

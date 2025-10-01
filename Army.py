@@ -10,67 +10,91 @@ class Infantry(Soldier.Army):
     def __init__(self):
         super().__init__( price=120, hp=800, armor=10, damage=1, speed=2)
 
-    def FindWay(self, startx, starty, goalx, goaly, banWay):
+    def FindWay(self, startx, starty, listGoal, banWay):
+        if not listGoal:
+            return None
+
+        start = (startx, starty)
+        nearest_goal = min(listGoal, key=lambda g: (startx - g[0])**2 + (starty - g[1])**2)
+
         visited = set()
-        tup0 = (startx, starty)
-        tupn = (goalx, goaly)
-        queue = [(tup0, [tup0])]
+        queue = [(start, [start])]
+
         while queue:
             node, path = queue.pop(0)
-            if node[0] < 0 or node[1] < 0:
+            if node[0] < 0 or node[1] < 0 or node[0] > 19 or node[1] > 19:
                 continue
             if node in banWay:
                 continue
             if node in visited:
                 continue
+
             visited.add(node)
-            if node == tupn:
+
+            if node == nearest_goal:
                 return path
-            for neighbor in ListNeighbor(node):
+
+            for neighbor in ListNeighbor(node):  
                 if neighbor not in visited and neighbor not in banWay:
                     queue.append((neighbor, path + [neighbor]))
+
         return None
+
 
 
 class Commander(Soldier.Army):
     def __init__(self):
         super().__init__( price = 170, hp = 900, armor = 15, damage = 2, speed = 5)
     
-    def FindWay(self, startx, starty, goalx, goaly, banWay):
+    def FindWay(self, startx, starty, listGoal, banWay):
+        if not listGoal:
+            return None
+        start = (startx, starty)
+        nearest_goal = min(listGoal, key=lambda g: (startx - g[0])**2 + (starty - g[1])**2)
+
         visited = set()
-        tup0 = (startx, starty)
-        tupn = (goalx, goaly)
-        dx = goalx - startx
-        dy = goaly - starty
-        priority = [((dx**2 + dy**2)**0.5, 0, tup0, [tup0])]
+        dx = nearest_goal[0] - startx
+        dy = nearest_goal[1] - starty
+        priority = [(((dx**2 + dy**2)**0.5), 0, start, [start])]
+
         while priority:
             heapq.heapify(priority)
-            (lenghth, step, node, path) = heapq.heappop(priority)
-            if node[0] < 0 or node[1] < 0:
+            (length, step, node, path) = heapq.heappop(priority)
+
+            if node[0] < 0 or node[1] < 0 or node[0] > 19 or node[1] > 19:
                 continue
             if node in banWay:
                 continue
             if node in visited:
                 continue
-            if node == tupn:
+            if node == nearest_goal:
                 return path
+
             visited.add(node)
-            for i in ListNeighbor(node):
-                dx = goalx - i[0]
-                dy = goaly - i[1] 
-                priority.append((step + 1 + (dx**2 + dy**2)**0.5,step + 1, i, path + [i]))
+
+            for i in ListNeighbor(node):  
+                dx = nearest_goal[0] - i[0]
+                dy = nearest_goal[1] - i[1]
+                heapq.heappush(priority, (step + 1 + (dx**2 + dy**2)**0.5, step + 1, i, path + [i]))
+
         return None
 
 class Scout(Soldier.Army):
     def __init__(self):
         super().__init__( price = 90, hp = 600, armor = 5, damage = 1, speed = 3)
     
-    def FindWay(self, startx, starty, goalx, goaly, banWay):
-        visited = set()
+    def FindWay(self, startx, starty, listGoal, banWay):
+        if not listGoal:
+            return None
         tup0 = (startx, starty)
-        tupn = (goalx, goaly)
-        n = ((goalx - startx)**2 + (goaly - starty)**2)**0.5
+        nearest_goal = min(listGoal, key=lambda g: (startx - g[0])**2 + (starty - g[1])**2)
+
+        visited = set()
+        dx = nearest_goal[0] - startx
+        dy = nearest_goal[1] - starty
+        n = (dx**2 + dy**2) ** 0.5
         priority = [(n, tup0, [tup0])]
+
         while priority:
             heapq.heapify(priority)
             (dis, node, path) = heapq.heappop(priority)
@@ -80,13 +104,15 @@ class Scout(Soldier.Army):
                 continue
             if node in visited:
                 continue
-            if node == tupn:
+            if node == nearest_goal:
                 return path
+
             visited.add(node)
             for i in ListNeighbor(node):
-                dx = goalx - i[0]
-                dy = goaly - i[1]
-                priority.append(((dx**2 + dy**2)**0.5, i, path + [i]))
+                dx = nearest_goal[0] - i[0]
+                dy = nearest_goal[1] - i[1]
+                heapq.heappush(priority, ((dx**2 + dy**2)**0.5, i, path + [i]))
+
         return None
 
 class Crazy(Soldier.Army):
@@ -94,12 +120,16 @@ class Crazy(Soldier.Army):
         super().__init__( price = 60, hp = 700, armor = 5, damage = 1, speed = 4)
         
     
-    def FindWay(self, startx, starty, goalx, goaly, banWay):
+    def FindWay(self, startx, starty, listGoal, banWay):
+        if not listGoal:
+            return []
+        start = (startx, starty)
+        nearest_goal = min(listGoal, key=lambda g: (startx - g[0])**2 + (starty - g[1])**2)
         limit = 0
         while True:
             visited = set()
-            tup0 = (startx, starty)
-            tupn = (goalx, goaly)
+            tup0 = start
+            tupn = nearest_goal
             stake = [(tup0, [tup0], 0)]
             while stake:
                 (node, path, depth) = stake.pop(0)
@@ -110,12 +140,14 @@ class Crazy(Soldier.Army):
                 if node in visited:
                     continue
                 if node == tupn:
+                    path.pop()
                     return path
                 visited.add(node)
-                if depth < int(limit): 
+                if depth < int(limit):
                     for i in ListNeighbor(node):
                         stake.append((i, path + [i], depth + 1))
             limit += 1
+
 
 
         

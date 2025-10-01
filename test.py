@@ -153,10 +153,11 @@ defender3 = [(7, 9), (10, 12), (7, 11)]
 #path = crazy.FindWay(0, 0, 19, 19, block)
 #crazy.SetPath(path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-
 soldier = Crazy()
-soldier.GetFrames("img/Crazy/CrazyMove", frame_count=19, cell_w=CELL_W, cell_h=CELL_H, frame_delay=3)
-path = soldier.FindWay(0, 0, 12, 10, block)
+#soldier.GetFrames("move", "img/Crazy/Move", 10, (80,80))
+soldier.GetFrames("attack", "img/Crazy/Attack", 6, (80,80))
+#soldier.GetFrames("die", "img/infanDie", 8, (80,80))
+path = soldier.FindWay(0, 0, defender3, block)
 soldier.SetPath(path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
 while True:
@@ -212,8 +213,10 @@ while True:
 
 
     #crazy.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-    soldier.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-
+    #soldier.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+    #soldier.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)   # chạy nếu đang di chuyển
+    soldier.Attack(display, (0, 0), CELL_W, CELL_H)             # vẽ animation attack
+    #soldier.Die(display, (x, y), CELL_W, CELL_H) 
 
     if selected_center:
         pg.draw.circle(display, RED, (selected_center[0] + MARGIN_X, selected_center[1] + MARGIN_Y), 5)
