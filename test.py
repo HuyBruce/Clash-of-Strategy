@@ -156,7 +156,7 @@ defender3 = [(7, 9), (10, 12), (7, 11)]
 
 soldier = Crazy()
 soldier.GetFrames("img/Crazy/CrazyMove", frame_count=19, cell_w=CELL_W, cell_h=CELL_H, frame_delay=3)
-path = soldier.FindWay(0, 0, 12, 10, block)
+path = soldier.FindWay(19, 0, 7, 5, block)
 soldier.SetPath(path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
 while True:
