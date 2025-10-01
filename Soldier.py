@@ -3,33 +3,32 @@ import os
 import time
 class Army:
     def __init__(self, price, hp, armor, damage, speed):
-        # Thông số
+
         self.price = price
         self.hp = hp
         self.armor = armor
         self.damage = damage
         self.speed = speed
         self.die = False
-        # Frames chia theo trạng thái
+
         self.frames = {
             "move_r": [], "move_l": [],
             "attack_r": [], "attack_l": [],
             "die_r": [], "die_l": []
         }
 
-        self.state = "move"      # trạng thái hiện tại: move | attack | die
+        self.state = "move"      
         self.current_frame = 0
         self.frame_delay = 5
         self.frame_tick = 0
         self.facing_right = True
 
-        # Đường đi
         self.path = []
         self.target_index = 0
         self.pixel_pos = None
 
         self.last_damage_time = 0
-    # Load frames cho một trạng thái
+
     def GetFrames(self, action, link, frame_count, size=(100,100), frame_delay=5):
         """
         action: "move", "attack", "die"
@@ -49,7 +48,6 @@ class Army:
         if not frames_r:
             raise ValueError(f"Không load được frame nào cho {action} từ {link}")
 
-        # Lưu vào dict theo trạng thái + hướng
         self.frames[f"{action}_r"] = frames_r
         self.frames[f"{action}_l"] = [pygame.transform.flip(f, True, False) for f in frames_r]
 
@@ -63,7 +61,6 @@ class Army:
             self.frame_tick = 0
 
     def DrawFrame(self, display, pos, cell_w, cell_h):
-        # Lấy frames đúng trạng thái + hướng
         key = f"{self.state}_{'r' if self.facing_right else 'l'}"
         if not self.frames[key]:
             return

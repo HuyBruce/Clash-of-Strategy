@@ -10,7 +10,7 @@ fpsclock = pg.time.Clock()
 fps = 60
 selected_center = None
 soliders = []
-selected_unit = None   # biến lưu loại lính đang chọn
+selected_unit = None   
 def pixel_to_cell(px, py, offset_x, offset_y, cell_w, cell_h):
     col = int((px - offset_x) // cell_w)
     row = int((py - offset_y) // cell_h)
@@ -22,7 +22,6 @@ while True:
     SpawnStone(display)
     SpawnDoor(display)
     
-    # update & draw lính
     for s in soliders:
         cell_pos = pixel_to_cell(
                 s.pixel_pos[0], s.pixel_pos[1],
@@ -30,19 +29,16 @@ while True:
             )
         print(s.hp)
         s.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-        # Nếu lính tới đích thì attack
         if len(s.path) == s.target_index:
             s.Attack(display, s.pixel_pos, CELL_W, CELL_H)
-        # Nếu máu <= 0 thì chết
         if s.hp <= 0:
             s.Die(display, s.pixel_pos, CELL_W, CELL_H)
             if s.die:
                 soliders.remove(s)
             continue
         current_time = pg.time.get_ticks()
-        damage_interval = 200  # 1000 ms = 1 giây
+        damage_interval = 200 
         if current_time - s.last_damage_time >= damage_interval:
-            # Chuyển pixel -> ô (row, col)
             if cell_pos in dangerdef1:
                 s.hp -= max(0, (100 - s.armor))
                 s.last_damage_time = current_time
@@ -58,7 +54,6 @@ while True:
         if event.type == QUIT:
             pg.quit()
             sys.exit()
-        # --- Chọn loại lính bằng phím số ---
         elif event.type == KEYDOWN:
             if event.key == pg.K_1:
                 selected_unit = "wizard"
@@ -70,7 +65,6 @@ while True:
                 selected_unit = "crazy"
             else:
                 selected_unit = None
-        # --- Spawn lính bằng chuột trái ---
         elif event.type == MOUSEBUTTONDOWN and event.button == 1:
             mx, my = pg.mouse.get_pos()
             if MARGIN_X <= mx < MARGIN_X + MAP_W and MARGIN_Y <= my < MARGIN_Y + MAP_H:

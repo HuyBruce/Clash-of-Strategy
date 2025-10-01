@@ -73,15 +73,12 @@ def SpawnDoor(display):
         draw_tile(display, tile11, i[0], i[1])
 
 def SpawnCrazy(position):
-    # position là (row, col) theo quy ước trên
     row, col = position
 
     soldier = Crazy()
     soldier.GetFrames("move", "img/Crazy/Move", 19, (90, 90))
     soldier.GetFrames("attack", "img/Crazy/Attack", 26, (90, 90))
     soldier.GetFrames("die", "img/Crazy/Dead", 24, (90, 90))
-
-    # gom toàn bộ target list (mỗi target là (row, col))
     targets = []
     if defender1:
         targets += defender1
@@ -91,7 +88,7 @@ def SpawnCrazy(position):
         targets += defender3
 
     if targets:
-        path = soldier.FindWay(row, col, targets, block)   # LƯU Ý: truyền (row,col) là start
+        path = soldier.FindWay(row, col, targets, block)   
     else:
         path = []
 
@@ -105,7 +102,6 @@ def SpawnGolem(position):
     soldier.GetFrames("attack", "img/GolemAsao/Attack", 26, (100, 100))
     soldier.GetFrames("die", "img/GolemAsao/Dead", 26, (100, 100))
 
-    # gom toàn bộ target list (mỗi target là (row, col))
     targets = []
     if defender1:
         targets += defender1
@@ -115,7 +111,7 @@ def SpawnGolem(position):
         targets += defender3
 
     if targets:
-        path = soldier.FindWay(row, col, targets, block)   # LƯU Ý: truyền (row,col) là start
+        path = soldier.FindWay(row, col, targets, block)  
     else:
         path = []
 
@@ -129,7 +125,6 @@ def SpawnScout(position):
     soldier.GetFrames("attack", "img/Scout/Attack", 6, (100, 100))
     soldier.GetFrames("die", "img/Scout/Dead", 19, (100, 100))
 
-    # gom toàn bộ target list (mỗi target là (row, col))
     targets = []
     if defender1:
         targets += defender1
@@ -139,7 +134,7 @@ def SpawnScout(position):
         targets += defender3
 
     if targets:
-        path = soldier.FindWay(row, col, targets, block)   # LƯU Ý: truyền (row,col) là start
+        path = soldier.FindWay(row, col, targets, block)  
     else:
         path = []
 
@@ -153,7 +148,6 @@ def SpawnWizard(position):
     soldier.GetFrames("attack", "img/Wizard/Attack", 8, (200, 200))
     soldier.GetFrames("die", "img/Wizard/Dead", 7, (100, 100),)
 
-    # gom toàn bộ target list (mỗi target là (row, col))
     targets = []
     if defender1:
         targets += defender1
@@ -163,7 +157,7 @@ def SpawnWizard(position):
         targets += defender3
 
     if targets:
-        path = soldier.FindWay(row, col, targets, block)   # LƯU Ý: truyền (row,col) là start
+        path = soldier.FindWay(row, col, targets, block)
     else:
         path = []
 
