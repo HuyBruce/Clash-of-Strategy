@@ -1,1 +1,3 @@
-tup1 = (1, 2)
+import random
+a = random.randint(1,3)
+print(a)
