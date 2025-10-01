@@ -74,7 +74,7 @@ class Army:
 
 class Infantry(Army):
     def __init__(self, img):
-        super().__init__(img, price=120, hp=800, armor=10, damage=1, speed=4)
+        super().__init__(img, price=120, hp=800, armor=10, damage=1, speed=2)
 
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
@@ -100,7 +100,7 @@ class Infantry(Army):
 
 class Commander(Army):
     def __init__(self, img):
-        super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 4)
+        super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 1)
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
@@ -129,7 +129,7 @@ class Commander(Army):
 
 class Scout(Army):
     def __init__(self, img):
-        super().__init__(img, price = 90, hp = 600, armor = 5, damage = 1, speed = 4)
+        super().__init__(img, price = 90, hp = 600, armor = 5, damage = 1, speed = 3)
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
@@ -157,7 +157,7 @@ class Scout(Army):
 
 class Crazy(Army):
     def __init__(self, img):
-        super().__init__(img, price = 60, hp = 700, armor = 5, damage = 1, speed = 8)
+        super().__init__(img, price = 60, hp = 700, armor = 5, damage = 1, speed = 4)
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         limit = 0

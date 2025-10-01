@@ -63,12 +63,15 @@ tile9 = get_tile_image(5, 5)  #stone2
 tile10 = get_tile_image(2, 8) #stone3
 tile11 = get_tile_image(0,5) #door
 
-tileH1 = get_tile_image(3, 118)
-tileH2 = get_tile_image(4, 118)
-tileH3 = get_tile_image(4, 117)
-tileH4 = get_tile_image(3, 117)
-
-
+tileDef1Up = get_tile_image(3, 115)
+tileDef1Down = get_tile_image(3, 116)
+tileDef1 = (tileDef1Down, tileDef1Up)
+tileDef2Up = get_tile_image(4, 115)
+tileDef2Down = get_tile_image(4, 116)
+tileDef2 = (tileDef2Down, tileDef2Up)
+tileDef3Up = get_tile_image(4, 113)
+tileDef3Down = get_tile_image(4,114)
+tileDef3 = (tileDef3Down, tileDef3Up)
 
 
 grid_surface = pg.Surface((MAP_W, MAP_H))
@@ -129,6 +132,10 @@ downRight = [(17, 17),(12, 15),(11, 11),(8, 10),(15, 10)]
 stone = [(10, 3),(15, 3),(16, 12),(2, 6),(2, 7),(2, 17),(5, 8)]
 door = [(10, 11), (8, 9)]
 
+defender1 = [(3, 3), (9, 3), (14, 3), (16, 11),(16, 13)]
+defender2 = [(14, 9), (7, 7), (5, 7)]
+defender3 = [(7, 9), (10, 12), (7, 11)]
+
 path1 = infan.FindWay(0, 0, 7, 9, block)
 infan.SetPath(path1,MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
@@ -181,16 +188,28 @@ while True:
     scout.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
     crazy.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
+    for i in defender1:
+        draw_tile(display, tileDef1Down, i[0], i[1])
+        draw_tile(display, tileDef1Up, i[0] - 1, i[1])
+    for i in defender2:
+        draw_tile(display, tileDef2Down, i[0], i[1])
+        draw_tile(display, tileDef2Up, i[0] - 1, i[1])
+    for i in defender3:
+        draw_tile(display, tileDef3Down, i[0], i[1])
+        draw_tile(display, tileDef3Up, i[0] - 1, i[1])
+
+
+
+
+
     if selected_center:
         pg.draw.circle(display, RED, (selected_center[0] + MARGIN_X, selected_center[1] + MARGIN_Y), 5)
-
     for event in pg.event.get():
         if event.type == QUIT:
             pg.quit()
             sys.exit()
         elif event.type == MOUSEBUTTONDOWN and event.button == 1:
             mx, my = pg.mouse.get_pos()
-
             if MARGIN_X <= mx < MARGIN_X + MAP_W and MARGIN_Y <= my < MARGIN_Y + MAP_H:
                 col = (mx - MARGIN_X) // CELL_W
                 row = (my - MARGIN_Y) // CELL_H
