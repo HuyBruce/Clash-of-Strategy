@@ -82,21 +82,21 @@ for x in range(0, MAP_W, CELL_W):
 for y in range(0, MAP_H, CELL_H):
     pg.draw.line(grid_surface, BLACK, (0, y), (MAP_W, y))
 
-img1 = pg.Surface((CELL_W, CELL_H))
-img1.fill((255, 0, 0))
-infan = Infantry(img1)
+#img1 = pg.Surface((CELL_W, CELL_H))
+#img1.fill((255, 0, 0))
+#infan = Infantry(img1)
 
-img2 = pg.Surface((CELL_W, CELL_H))
-img2.fill((255,255,255))
-command = Commander(img2)
+#img2 = pg.Surface((CELL_W, CELL_H))
+#img2.fill((255,255,255))
+#command = Commander(img2)
 
-img3 = pg.Surface((CELL_W, CELL_H))
-img3.fill((100,100,100))
-scout = Scout(img3)
+#img3 = pg.Surface((CELL_W, CELL_H))
+#img3.fill((100,100,100))
+#scout = Scout(img3)
 
-img4 = pg.Surface((CELL_W, CELL_H))
-img4.fill((125,125,125))
-crazy = Crazy(img4)
+#img4 = pg.Surface((CELL_W, CELL_H))
+#img4.fill((125,125,125))
+#crazy = Crazy(img4)
 
 
 
@@ -136,17 +136,29 @@ defender1 = [(3, 3), (9, 3), (14, 3), (16, 11),(16, 13)]
 defender2 = [(14, 9), (7, 7), (5, 7)]
 defender3 = [(7, 9), (10, 12), (7, 11)]
 
-path1 = infan.FindWay(19, 0, 7, 9, block)
-infan.SetPath(path1,MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+#path1 = infan.FindWay(19, 0, 7, 9, block)
+#infan.SetPath(path1,MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path2 = command.FindWay(19, 0, 7, 9, block)
-command.SetPath(path2, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+#path2 = command.FindWay(19, 0, 7, 9, block)
+#command.SetPath(path2, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path3 = scout.FindWay(19, 0, 7, 9, block)
-scout.SetPath(path3, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+#path3 = scout.FindWay(19, 0, 7, 9, block)
+#scout.SetPath(path3, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
-path4 = crazy.FindWay(19, 0, 7, 9, block)
-crazy.SetPath(path4, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+#path4 = crazy.FindWay(19, 0, 7, 9, block)
+#crazy.SetPath(path4, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+
+#crazy = Crazy()
+#crazy.GetFrames("img/Crazy/CrazyMove", 19, CELL_W, CELL_H)
+#path = crazy.FindWay(0, 0, 19, 19, block)
+#crazy.SetPath(path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+
+
+soldier = Crazy()
+soldier.GetFrames("img/Crazy/CrazyMove", frame_count=19, cell_w=CELL_W, cell_h=CELL_H, frame_delay=3)
+path = soldier.FindWay(0, 0, 12, 10, block)
+soldier.SetPath(path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+
 while True:
     display.fill(WHITE)
 
@@ -183,10 +195,10 @@ while True:
 
     for i in stone:
         draw_tile(display, tile9, i[0], i[1]) 
-    infan.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-    command.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-    scout.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-    crazy.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+    #infan.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+    #command.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+    #scout.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+    #crazy.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
     for i in defender1:
         draw_tile(display, tileDef1Down, i[0], i[1])
@@ -199,7 +211,8 @@ while True:
         draw_tile(display, tileDef3Up, i[0] - 1, i[1])
 
 
-
+    #crazy.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+    soldier.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
 
     if selected_center:

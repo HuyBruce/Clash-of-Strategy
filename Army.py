@@ -1,80 +1,14 @@
 import heapq
+import Soldier
 def ListNeighbor(node):
     tup1 = (node[0] + 1, node[1])
     tup2 = (node[0], node[1] + 1)
     tup3 = (node[0], node[1] - 1)
     tup4 = (node[0] - 1, node[1])
     return [tup1, tup2, tup3, tup4]
-
-class Army:
-    def __init__(self, img, price, hp, armor, damage, speed):
-        self.img = img
-        self.price = price
-        self.hp = hp
-        self.armor = armor
-        self.damage = damage
-        self.speed = speed
-        self.path = []           
-        self.target_index = 0
-        self.pixel_pos = None    
-
-    def FindWay(self, start_row, start_col, goal_row, goal_col, banWay):
-        return None
-
-    def Move(self, display, offset_x, offset_y, cell_w, cell_h):
-        if not self.path:
-            return
-
-        if self.target_index >= len(self.path):
-            last_cell = self.path[-1]
-            last_px = (
-            last_cell[1] * cell_w + offset_x,
-            last_cell[0] * cell_h + offset_y
-            )
-            display.blit(self.img, last_px)
-            return
-
-        target_cell = self.path[self.target_index]
-        target_px = (
-            target_cell[1] * cell_w + offset_x,
-            target_cell[0] * cell_h + offset_y
-        )
-
-        if self.pixel_pos is None:
-            start_cell = self.path[0]
-            self.pixel_pos = (
-                start_cell[1] * cell_w + offset_x,
-                start_cell[0] * cell_h + offset_y
-            )
-
-        dx = target_px[0] - self.pixel_pos[0]
-        dy = target_px[1] - self.pixel_pos[1]
-
-        dist = (dx**2 + dy**2) ** 0.5
-        if dist <= self.speed: 
-            self.pixel_pos = target_px
-            self.target_index += 1
-        else:
-            self.pixel_pos = (
-                self.pixel_pos[0] + self.speed * dx / dist,
-                self.pixel_pos[1] + self.speed * dy / dist
-            )
-
-        display.blit(self.img, self.pixel_pos)
-
-    def SetPath(self, path, offset_x, offset_y, cell_w, cell_h):
-        if path:
-            self.path = path
-            self.target_index = 1
-            start_cell = path[0]
-            self.pixel_pos = (
-                start_cell[1] * cell_w + offset_x,
-                start_cell[0] * cell_h + offset_y
-            )
-
-class Infantry(Army):
-    def __init__(self, img):
-        super().__init__(img, price=120, hp=800, armor=10, damage=1, speed=2)
+class Infantry(Soldier.Army):
+    def __init__(self):
+        super().__init__( price=120, hp=800, armor=10, damage=1, speed=2)
 
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
@@ -98,9 +32,9 @@ class Infantry(Army):
         return None
 
 
-class Commander(Army):
-    def __init__(self, img):
-        super().__init__(img, price = 170, hp = 900, armor = 15, damage = 2, speed = 5)
+class Commander(Soldier.Army):
+    def __init__(self):
+        super().__init__( price = 170, hp = 900, armor = 15, damage = 2, speed = 5)
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
@@ -127,9 +61,9 @@ class Commander(Army):
                 priority.append((step + 1 + (dx**2 + dy**2)**0.5,step + 1, i, path + [i]))
         return None
 
-class Scout(Army):
-    def __init__(self, img):
-        super().__init__(img, price = 90, hp = 600, armor = 5, damage = 1, speed = 3)
+class Scout(Soldier.Army):
+    def __init__(self):
+        super().__init__( price = 90, hp = 600, armor = 5, damage = 1, speed = 3)
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         visited = set()
@@ -140,7 +74,7 @@ class Scout(Army):
         while priority:
             heapq.heapify(priority)
             (dis, node, path) = heapq.heappop(priority)
-            if node[0] < 0 or node[1] < 0:
+            if node[0] < 0 or node[1] < 0 or node[0] > 19 or node[1] > 19:
                 continue
             if node in banWay:
                 continue
@@ -155,9 +89,10 @@ class Scout(Army):
                 priority.append(((dx**2 + dy**2)**0.5, i, path + [i]))
         return None
 
-class Crazy(Army):
-    def __init__(self, img):
-        super().__init__(img, price = 60, hp = 700, armor = 5, damage = 1, speed = 4)
+class Crazy(Soldier.Army):
+    def __init__(self):
+        super().__init__( price = 60, hp = 700, armor = 5, damage = 1, speed = 4)
+        
     
     def FindWay(self, startx, starty, goalx, goaly, banWay):
         limit = 0
@@ -167,8 +102,8 @@ class Crazy(Army):
             tupn = (goalx, goaly)
             stake = [(tup0, [tup0], 0)]
             while stake:
-                (node, path, depth) = stake.pop()
-                if node[0] < 0 or node[1] < 0:
+                (node, path, depth) = stake.pop(0)
+                if node[0] < 0 or node[1] < 0 or node[0] > 19 or node[1] > 19:
                     continue
                 if node in banWay:
                     continue
