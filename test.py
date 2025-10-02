@@ -11,10 +11,12 @@ fps = 60
 selected_center = None
 soliders = []
 selected_unit = None   
+
 def pixel_to_cell(px, py, offset_x, offset_y, cell_w, cell_h):
     col = int((px - offset_x) // cell_w)
     row = int((py - offset_y) // cell_h)
     return (row, col)
+
 while True:
     SpawnMap(display)
     SpawnWall(display)
@@ -24,18 +26,25 @@ while True:
     
     for s in soliders:
         cell_pos = pixel_to_cell(
-                s.pixel_pos[0], s.pixel_pos[1],
-                MARGIN_X, MARGIN_Y, CELL_W, CELL_H
-            )
-        print(s.hp)
-        s.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-        if len(s.path) == s.target_index:
-            s.Attack(display, s.pixel_pos, CELL_W, CELL_H)
+            s.pixel_pos[0], s.pixel_pos[1],
+            MARGIN_X, MARGIN_Y, CELL_W, CELL_H
+        )
+
+        # --- ƯU TIÊN DIE ---
         if s.hp <= 0:
             s.Die(display, s.pixel_pos, CELL_W, CELL_H)
             if s.die:
                 soliders.remove(s)
             continue
+
+        # --- Nếu còn sống thì mới Move / Attack ---
+        s.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+
+        # Nếu đi hết path -> chuyển sang attack
+        if len(s.path) == s.target_index:
+            s.Attack(display, s.pixel_pos, CELL_W, CELL_H)
+
+        # --- Xử lý trừ máu theo damage zone ---
         current_time = pg.time.get_ticks()
         damage_interval = 200 
         if current_time - s.last_damage_time >= damage_interval:
@@ -48,8 +57,8 @@ while True:
             elif cell_pos in dangerdef3:
                 s.hp -= max(0, (300 - s.armor))
                 s.last_damage_time = current_time
-        
 
+    # --- Xử lý sự kiện ---
     for event in pg.event.get():
         if event.type == QUIT:
             pg.quit()
@@ -70,23 +79,20 @@ while True:
             if MARGIN_X <= mx < MARGIN_X + MAP_W and MARGIN_Y <= my < MARGIN_Y + MAP_H:
                 col = (mx - MARGIN_X) // CELL_W
                 row = (my - MARGIN_Y) // CELL_H
-                selected_center = (col * CELL_W + CELL_W // 2,
-                                row * CELL_H + CELL_H // 2)
+                selected_center = (
+                    col * CELL_W + CELL_W // 2,
+                    row * CELL_H + CELL_H // 2
+                )
                 print(f"Click tại ô ({row}, {col}), tâm pixel = {selected_center}")
                 if (row >= 0 and (col < 2 or col > 17)) or (col >= 0 and (row < 2 or row > 17)): 
                     if selected_unit == "wizard":
-                        new_soldier = SpawnWizard((row, col))
-                        soliders.append(new_soldier)
+                        soliders.append(SpawnWizard((row, col)))
                     elif selected_unit == "golem":
-                        new_soldier = SpawnGolem((row, col))
-                        soliders.append(new_soldier)
+                        soliders.append(SpawnGolem((row, col)))
                     elif selected_unit == "scout":
-                        new_soldier = SpawnScout((row, col))
-                        soliders.append(new_soldier)
+                        soliders.append(SpawnScout((row, col)))
                     elif selected_unit == "crazy":
-                        new_soldier = SpawnCrazy((row, col))
-                        soliders.append(new_soldier)
+                        soliders.append(SpawnCrazy((row, col)))
 
     pg.display.update()
     fpsclock.tick(fps)
-
