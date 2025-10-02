@@ -8,7 +8,7 @@ def ListNeighbor(node):
     return [tup1, tup2, tup3, tup4]
 class Infantry(Soldier.Army):
     def __init__(self):
-        super().__init__( price=120, hp=800, armor=50, damage=1, speed=1)
+        super().__init__( price=120, hp=8000, armor=50, damage=1, speed=1)
 
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -45,7 +45,7 @@ class Infantry(Soldier.Army):
 
 class Commander(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 170, hp = 900, armor = 15, damage = 2, speed = 1)
+        super().__init__( price = 170, hp = 9000, armor = 15, damage = 2, speed = 1)
     
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -83,7 +83,7 @@ class Commander(Soldier.Army):
 
 class Scout(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 90, hp = 600, armor = 5, damage = 1, speed = 1)
+        super().__init__( price = 90, hp = 6000, armor = 5, damage = 1, speed = 1)
     
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -120,7 +120,7 @@ class Scout(Soldier.Army):
 
 class Crazy(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 60, hp = 700, armor = 5, damage = 1, speed = 1)
+        super().__init__( price = 60, hp = 7000, armor = 5, damage = 1, speed = 1)
         
     
     def FindWay(self, startx, starty, listGoal, banWay):
