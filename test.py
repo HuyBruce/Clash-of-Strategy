@@ -5,7 +5,7 @@ from Army import *
 import random
 from Spawn import *
 from Soldier import *
-
+from game_menu import GameMenu
 fpsclock = pg.time.Clock()
 fps = 60
 selected_center = None
@@ -17,6 +17,10 @@ def pixel_to_cell(px, py, offset_x, offset_y, cell_w, cell_h):
     row = int((py - offset_y) // cell_h)
     return (row, col)
 
+menu = GameMenu(display, fpsclock)  # có thể truyền about_text, howto_text tùy biến
+action = menu.show()
+if action == "quit":
+    pg.quit(); sys.exit()    
 while True:
     SpawnMap(display)
     SpawnWall(display)
@@ -96,3 +100,4 @@ while True:
 
     pg.display.update()
     fpsclock.tick(fps)
+    
