@@ -3,12 +3,7 @@ import os
 import math
 
 class Bullet:
-    def __init__(self, folder_path, start_pos, target_pos, speed=6, size=(40, 40)):
-        """
-        folder_path: đường dẫn chứa frame ảnh đạn (1_0.png ... 1_59.png)
-        start_pos: (x, y) pixel vị trí bắn ra
-        target_pos: (x, y) pixel mục tiêu
-        """
+    def __init__(self, folder_path, start_pos, target_pos, speed=6, size=(100, 100)):
         self.frames = self.load_frames(folder_path, size)
         self.current_frame = 0
         self.frame_tick = 0
@@ -28,7 +23,6 @@ class Bullet:
             self.direction = (dx / dist, dy / dist)
 
     def load_frames(self, folder_path, size):
-        """Đọc toàn bộ frame ảnh trong thư mục"""
         frames = []
         folder_path = os.path.normpath(folder_path)
         for i in range(60):  
@@ -43,7 +37,6 @@ class Bullet:
         return frames
 
     def move(self):
-        """Di chuyển viên đạn theo vector hướng"""
         if not self.alive:
             return
         self.pos[0] += self.direction[0] * self.speed
@@ -53,7 +46,6 @@ class Bullet:
             self.alive = False
 
     def animate(self):
-        """Chạy animation của viên đạn"""
         if not self.frames:
             return
         self.frame_tick += 1
@@ -62,7 +54,6 @@ class Bullet:
             self.current_frame = (self.current_frame + 1) % len(self.frames)
 
     def draw(self, display):
-        """Vẽ frame hiện tại"""
         if not self.alive or not self.frames:
             return
         frame = self.frames[self.current_frame]
@@ -70,7 +61,6 @@ class Bullet:
         display.blit(frame, rect)
 
     def Update(self, display):
-        """Cập nhật toàn bộ hành vi (di chuyển + hoạt ảnh + vẽ)"""
         if not self.alive:
             return
         self.move()

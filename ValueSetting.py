@@ -13,6 +13,15 @@ display = pg.display.set_mode((WIN_W, WIN_H))
 pg.display.set_caption("Clash of Clans shopee")
 tileset = pg.image.load("img/a.png").convert_alpha()
 
+
+
+stats = {
+    "wizard": {"deployed": 0, "damage_done": 0, "damage_taken": 0},
+    "golem": {"deployed": 0, "damage_done": 0, "damage_taken": 0},
+    "scout": {"deployed": 0, "damage_done": 0, "damage_taken": 0},
+    "crazy": {"deployed": 0, "damage_done": 0, "damage_taken": 0}
+}
+
 def get_tile_image(tile_x, tile_y, scale=(CELL_W, CELL_H)):
     rect = pg.Rect(tile_x * TILE_W, tile_y * TILE_H, TILE_W, TILE_H)
     tile = pg.Surface((TILE_W, TILE_H), pg.SRCALPHA)
@@ -44,7 +53,7 @@ tile7 = get_tile_image(3, 27) #goc duoi phai
 tile8 = get_tile_image(6, 131)#stone1
 tile9 = get_tile_image(5, 5)  #stone2
 tile10 = get_tile_image(2, 8) #stone3
-tile11 = get_tile_image(0,5) #door
+
 
 tileDef1Up = get_tile_image(3, 115)
 tileDef1Down = get_tile_image(3, 116)
@@ -61,9 +70,9 @@ block = [(2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (8, 2), (9, 2), (10, 2), (11, 2
          (9, 4) , (10, 4) , (11, 4) , (12, 4) , (13, 4) , (14, 4) , (15, 4) , (4, 5) , (6, 5) , (15, 5) , (17, 5) , (2, 6) , 
          (4, 6) , (6, 6) , (8, 6) , (9, 6) , (11, 6) , (12, 6) , (13, 6) , (15, 6) , (17, 6) , (2, 7) , (4, 7) , (6, 7) , 
          (13, 7) , (15, 7) , (17, 7) , (4, 8) , (5, 8) , (6, 8) , (7, 8) , (8, 8) , (9, 8) , (10, 8) , (11, 8) , (13, 8) , 
-         (15, 8) , (17, 8) , (2, 9) , (4, 9) , (8, 9) , (11, 9) , (13, 9) , (15, 9) , (17, 9) , (2, 10) , (4, 10) , (6, 10) , 
+         (15, 8) , (17, 8) , (2, 9) , (4, 9) , (11, 9) , (13, 9) , (15, 9) , (17, 9) , (2, 10) , (4, 10) , (6, 10) , 
          (7, 10) , (8, 10) , (11, 10) , (13, 10) , (14, 10) , (15, 10) , (17, 10) , (2, 11) , (4, 11) , (6, 11) , (8, 11) , 
-         (9, 11) , (10, 11) , (11, 11) , (15, 11) , (17, 11) , (2, 12) , (4, 12) , (6, 12) , (9, 12) , (11, 12) , (12, 12) , 
+         (9, 11) , (11, 11) , (15, 11) , (17, 11) , (2, 12) , (4, 12) , (6, 12) , (9, 12) , (11, 12) , (12, 12) , 
          (13, 12) , (15, 12) , (16, 12) , (17, 12) , (2, 13) , (4, 13) , (6, 13) , (9, 13) , (15, 13) , (17, 13) , (2, 14) , 
          (4, 14) , (6, 14) , (9, 14) , (12, 14) , (13, 14) , (15, 14) , (17, 14) , (2, 15) , (4, 15) , (6, 15) , (7, 15) , 
          (9, 15) , (10, 15) , (11, 15) , (12, 15) , (15, 15) , (17, 15) , (2, 16) , (17, 16) , (2, 17) , (4, 17) , (5, 17) , 
@@ -90,7 +99,7 @@ door = [(10, 11), (8, 9)]
 
 defender1 = [(3, 3), (9, 3), (14, 3), (16, 11),(16, 13)]
 defender2 = [(14, 9), (7, 7), (5, 7)]
-defender3 = [(7, 9), (10, 12), (7, 11)]
+defender3 = [(7, 9), (10, 12), (7, 11), (9, 9), (9, 10), (10, 10), (10, 9)]
 
 dangerdef1 = []
 dangerdef2 = []
@@ -131,5 +140,11 @@ for i in defender3:
             stack.append((depth+1, (node[0]-1, node[1])))
             stack.append((depth+1, (node[0], node[1]+1)))
             stack.append((depth+1, (node[0], node[1]-1)))
-
+targets = []
+if defender1:
+    targets += defender1
+if defender2:
+    targets += defender2
+if defender3:
+    targets += defender3
 print("Ok")

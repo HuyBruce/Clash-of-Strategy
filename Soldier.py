@@ -1,6 +1,6 @@
 import pygame
 import os
-
+from ValueSetting import *
 class Army:
     def __init__(self, price, hp, armor, damage, speed):
         self.price = price
@@ -10,6 +10,7 @@ class Army:
         self.speed = speed
         self.die = False
         self.max_hp = hp
+        self.type_name = None
 
         self.frames = {
             "move_r": [], "move_l": [],
@@ -28,12 +29,10 @@ class Army:
         self.pixel_pos = None
 
         self.last_damage_time = 0
+    def FindWay(self, startx, starty, listGoal, banWay):
+        return None
 
     def GetFrames(self, action, link, frame_count, size=(100,100), frame_delay=5):
-        """
-        action: "move", "attack", "die"
-        link: folder chứa các frame (0.png, 1.png, ...)
-        """
         frames_r = []
         base = os.path.normpath(link)
         for i in range(frame_count):
@@ -54,14 +53,14 @@ class Army:
         self.frame_delay = max(1, int(frame_delay))
 
     def SetState(self, new_state):
-        """Chuyển trạng thái (move/attack/die)"""
         if new_state != self.state:
             self.state = new_state
             self.current_frame = 0
             self.frame_tick = 0
 
     def DrawFrame(self, display, pos, cell_w, cell_h):
-        """Vẽ frame animation"""
+        if self.die:
+            return
         key = f"{self.state}_{'r' if self.facing_right else 'l'}"
         if not self.frames[key]:
             return
@@ -78,7 +77,6 @@ class Army:
         display.blit(frame, (draw_x, draw_y))
 
     def DrawHP(self, display, pos, cell_w, cell_h):
-        """Vẽ thanh HP nhỏ trên đầu nhân vật"""
         if self.hp <= 0:
             return
 
@@ -94,7 +92,8 @@ class Army:
         pygame.draw.rect(display, (0, 200, 0), (bar_x, bar_y, int(bar_width * hp_ratio), bar_height))
 
     def DrawWithHP(self, display, pos, cell_w, cell_h):
-        """Vẽ frame + thanh máu"""
+        if self.die:
+            return
         self.DrawFrame(display, pos, cell_w, cell_h)
         if self.state != "die" and self.hp > 0:
             self.DrawHP(display, pos, cell_w, cell_h)
@@ -148,14 +147,31 @@ class Army:
 
         self.DrawWithHP(display, self.pixel_pos, cell_w, cell_h)
 
-    def Attack(self, display, pos, cell_w, cell_h):
+
+    def Attack(self, display, pos, cell_w, cell_h, defend):
+        if self.die:
+            return
+        attack_speed = 1500
+        current_time = pygame.time.get_ticks()
+        if not hasattr(self, "last_attack_time"):
+            self.last_attack_time = 0
+        if current_time - self.last_attack_time < attack_speed:
+            self.SetState("attack")
+            self.DrawWithHP(display, pos, cell_w, cell_h)
+            return
+        self.last_attack_time = current_time
         self.SetState("attack")
         self.DrawWithHP(display, pos, cell_w, cell_h)
-
+        defend.hp -= self.damage
+        stats[self.type_name]["damage_done"] += self.damage
+        if defend.hp <= 0:
+            defend.Die()
+            self.hp = 0
+            self.Die(display, defend.pos, cell_w, cell_h)
+            
     def Die(self, display, pos, cell_w, cell_h):
         self.SetState("die")
         self.DrawFrame(display, pos, cell_w, cell_h)
-
         if self.current_frame == len(self.frames[f"die_{'r' if self.facing_right else 'l'}"]) - 1:
             self.die = True
 
@@ -170,11 +186,6 @@ class Army:
             )
 
     def GetCell(self, cell_w, cell_h, offset_x, offset_y):
-        """
-        Trả về (row, col) ô mà lính đang đứng dựa vào self.pixel_pos (pixel tuyệt đối).
-        cell_w, cell_h: kích thước ô
-        offset_x, offset_y: pixel offset của map trên màn hình (MARGIN_X, MARGIN_Y)
-        """
         if self.pixel_pos is None:
             return None
 

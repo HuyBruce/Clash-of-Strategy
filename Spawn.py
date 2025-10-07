@@ -66,9 +66,6 @@ def SpawnStone(display):
     for i in stone:
         draw_tile(display, tile9, i[0], i[1])
 
-def SpawnDoor(display):
-    for i in door:
-        draw_tile(display, tile11, i[0], i[1])
 
 def SpawnCrazy(position):
     row, col = position

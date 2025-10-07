@@ -8,7 +8,8 @@ def ListNeighbor(node):
     return [tup1, tup2, tup3, tup4]
 class Infantry(Soldier.Army):
     def __init__(self):
-        super().__init__( price=120, hp=1500, armor=50, damage=1, speed=1)
+        super().__init__( price=150, hp=600, armor=10, damage=70, speed=4)
+        self.type_name = "wizard"
 
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -32,7 +33,6 @@ class Infantry(Soldier.Army):
             visited.add(node)
 
             if node == nearest_goal:
-                path.pop()
                 return path
 
             for neighbor in ListNeighbor(node):  
@@ -45,7 +45,9 @@ class Infantry(Soldier.Army):
 
 class Commander(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 170, hp = 900, armor = 15, damage = 2, speed = 1)
+        super().__init__( price = 300, hp = 2500, armor = 60, damage = 30, speed = 2)
+        self.type_name = "golem"
+
     
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -69,7 +71,6 @@ class Commander(Soldier.Army):
             if node in visited:
                 continue
             if node == nearest_goal:
-                path.pop()
                 return path
 
             visited.add(node)
@@ -83,8 +84,9 @@ class Commander(Soldier.Army):
 
 class Scout(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 90, hp = 600, armor = 5, damage = 1, speed = 1)
-    
+        super().__init__( price = 200, hp = 1500, armor = 80, damage = 50, speed = 3)
+        self.type_name = "scout"
+
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
             return None
@@ -107,7 +109,6 @@ class Scout(Soldier.Army):
             if node in visited:
                 continue
             if node == nearest_goal:
-                path.pop()
                 return path
 
             visited.add(node)
@@ -120,8 +121,9 @@ class Scout(Soldier.Army):
 
 class Crazy(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 60, hp = 700, armor = 5, damage = 1, speed = 1)
-        
+        super().__init__( price = 120, hp = 400, armor = 5, damage = 40, speed = 7)
+        self.type_name = "crazy"
+
     
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:
@@ -143,7 +145,6 @@ class Crazy(Soldier.Army):
                 if node in visited:
                     continue
                 if node == tupn:
-                    path.pop()
                     return path
                 visited.add(node)
                 if depth < int(limit):
