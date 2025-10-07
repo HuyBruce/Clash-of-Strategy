@@ -3,7 +3,7 @@
 import sys
 import os
 import pygame as pg
-
+FONT_PATH = os.path.join(os.path.dirname(__file__), "font", "Roboto-Regular.ttf")
 class GameMenu:
     # ----- Màu sắc -----
     COLOR_BG   = (18, 18, 18)
@@ -108,15 +108,17 @@ class GameMenu:
 
         # ==== Fonts (ưu tiên Arial hỗ trợ tiếng Việt) ====
         try:
+           # Ưu tiên font có hỗ trợ tiếng Việt
+            self.title_font = pg.font.Font(FONT_PATH, 64)
+            self.btn_font   = pg.font.Font(FONT_PATH, 38)
+            self.hint_font  = pg.font.Font(FONT_PATH, 22)
+            self.body_font  = pg.font.Font(FONT_PATH, 28)
+
+        except Exception as e:
             self.title_font = pg.font.SysFont("arial", 64, bold=True)
             self.btn_font   = pg.font.SysFont("arial", 38, bold=True)
             self.hint_font  = pg.font.SysFont("arial", 22)
             self.body_font  = pg.font.SysFont("arial", 28)
-        except Exception:
-            self.title_font = pg.font.SysFont(None, 64, bold=True)
-            self.btn_font   = pg.font.SysFont(None, 38, bold=True)
-            self.hint_font  = pg.font.SysFont(None, 22)
-            self.body_font  = pg.font.SysFont(None, 28)
 
         # ==== Buttons layout (cột bên phải) ====
         W, H = self.display.get_size()
@@ -244,4 +246,7 @@ class GameMenu:
             if cur:
                 lines.append(cur)
         return lines
+    
+  
+
 # =================== /game_menu.py ===================

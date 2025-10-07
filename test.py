@@ -11,7 +11,8 @@ fps = 60
 selected_center = None
 soliders = []
 selected_unit = None   
-
+pg.init()
+pg.font.init()
 def pixel_to_cell(px, py, offset_x, offset_y, cell_w, cell_h):
     col = int((px - offset_x) // cell_w)
     row = int((py - offset_y) // cell_h)
