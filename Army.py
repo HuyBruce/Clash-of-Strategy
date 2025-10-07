@@ -8,7 +8,7 @@ def ListNeighbor(node):
     return [tup1, tup2, tup3, tup4]
 class Infantry(Soldier.Army):
     def __init__(self):
-        super().__init__( price=120, hp=800, armor=50, damage=1, speed=1)
+        super().__init__( price=120, hp=1500, armor=50, damage=1, speed=1)
 
     def FindWay(self, startx, starty, listGoal, banWay):
         if not listGoal:

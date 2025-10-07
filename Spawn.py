@@ -1,17 +1,9 @@
 from Army import *
 from ValueSetting import *
 import pygame as pg
+from DefendType import *
 
 
-def grid_to_pixel(row, col):
-    x = col * CELL_W + CELL_W // 2 + MARGIN_X
-    y = row * CELL_H + CELL_H // 2 + MARGIN_Y
-    return (x, y)
-
-def draw_tile(display, tile, row, col):
-    center_x, center_y = grid_to_pixel(row, col)
-    rect = tile.get_rect(center=(center_x, center_y))
-    display.blit(tile, rect)
 
 def SpawnMap(display):
     display.fill((255,255,255))
@@ -44,25 +36,31 @@ def SpawnWall(display):
     for i in downRight:
         draw_tile(display, tile7, i[0], i[1])
 
-def SpawnDef1(display):
+def SpawnDef1( defenders):
     for i in defender1:
-        draw_tile(display, tileDef1Down, i[0], i[1])
-        draw_tile(display, tileDef1Up, i[0] - 1, i[1])
+        defend = DefNor(i, bullet_folder="img/Bullet1")
+        defend.SetImages(tileDef1Up, tileDef1Down)
+        defend.LoadAtkArea(i, 3)
+        defenders.append(defend)
 
-def SpawnDef2(display):
+def SpawnDef2(defenders):
     for i in defender2:
-        draw_tile(display, tileDef2Down, i[0], i[1])
-        draw_tile(display, tileDef2Up, i[0] - 1, i[1])
+        defend = DefEvil(i, bullet_folder="img/Bullet1")
+        defend.SetImages(tileDef2Up, tileDef2Down)
+        defend.LoadAtkArea(i, 4)
+        defenders.append(defend)
 
-def SpawnDef3(display):
+def SpawnDef3(defenders):
     for i in defender3:
-        draw_tile(display, tileDef3Down, i[0], i[1])
-        draw_tile(display, tileDef3Up, i[0] - 1, i[1])
+        defend = DefKing(i, bullet_folder="img/Bullet1")
+        defend.SetImages(tileDef3Up, tileDef3Down)
+        defend.LoadAtkArea(i, 5)
+        defenders.append(defend)
 
-def SpawnDef(display):
-    SpawnDef1(display)
-    SpawnDef2(display)
-    SpawnDef3(display)
+def SpawnDef(defenders):
+    SpawnDef1(defenders)
+    SpawnDef2(defenders)
+    SpawnDef3( defenders)
 
 def SpawnStone(display):
     for i in stone:

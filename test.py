@@ -2,53 +2,28 @@ import sys
 import pygame as pg
 from pygame.locals import *
 from Army import *
-import random
 from Spawn import *
 from Soldier import *
+from LogicInLoop import *
+
 
 fpsclock = pg.time.Clock()
 fps = 60
 selected_center = None
 soliders = []
+defenders = []
+SpawnDef(defenders)
 selected_unit = None   
-def pixel_to_cell(px, py, offset_x, offset_y, cell_w, cell_h):
-    col = int((px - offset_x) // cell_w)
-    row = int((py - offset_y) // cell_h)
-    return (row, col)
+
 while True:
     SpawnMap(display)
     SpawnWall(display)
-    SpawnDef(display)
     SpawnStone(display)
     SpawnDoor(display)
-    
-    for s in soliders:
-        cell_pos = pixel_to_cell(
-                s.pixel_pos[0], s.pixel_pos[1],
-                MARGIN_X, MARGIN_Y, CELL_W, CELL_H
-            )
-        print(s.hp)
-        s.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-        if len(s.path) == s.target_index:
-            s.Attack(display, s.pixel_pos, CELL_W, CELL_H)
-        if s.hp <= 0:
-            s.Die(display, s.pixel_pos, CELL_W, CELL_H)
-            if s.die:
-                soliders.remove(s)
-            continue
-        current_time = pg.time.get_ticks()
-        damage_interval = 200 
-        if current_time - s.last_damage_time >= damage_interval:
-            if cell_pos in dangerdef1:
-                s.hp -= max(0, (100 - s.armor))
-                s.last_damage_time = current_time
-            elif cell_pos in dangerdef2:
-                s.hp -= max(0, (200 - s.armor))
-                s.last_damage_time = current_time
-            elif cell_pos in dangerdef3:
-                s.hp -= max(0, (300 - s.armor))
-                s.last_damage_time = current_time
-        
+    DrawDef(display, defenders, soliders)
+
+    for i in soliders:
+        i.Move(display, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
 
     for event in pg.event.get():
         if event.type == QUIT:

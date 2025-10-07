@@ -22,6 +22,17 @@ def get_tile_image(tile_x, tile_y, scale=(CELL_W, CELL_H)):
         tile = pg.transform.scale(tile, scale)
 
     return tile
+
+def grid_to_pixel(row, col):
+    x = col * CELL_W + CELL_W // 2 + MARGIN_X
+    y = row * CELL_H + CELL_H // 2 + MARGIN_Y
+    return (x, y)
+
+def draw_tile(display, tile, row, col):
+    center_x, center_y = grid_to_pixel(row, col)
+    rect = tile.get_rect(center=(center_x, center_y))
+    display.blit(tile, rect)
+
 grid_surface = pg.Surface((MAP_W, MAP_H))
 tile1 = get_tile_image(0, 0)  #co
 tile2 = get_tile_image(0, 27) #tuong ngang
