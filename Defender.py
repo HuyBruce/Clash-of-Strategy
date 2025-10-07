@@ -9,28 +9,23 @@ class Defender:
         self.hp = hp
         self.max_hp = hp
         self.damage = damage
-        self.atk_interval = atk_interval  # thời gian giữa các lần bắn (ms)
-        self.pos = pos  # (row, col)
+        self.atk_interval = atk_interval  
+        self.pos = pos  
         self.pixel_pos = None
 
-        # vùng tấn công
         self.area = []
         self.alive = True
 
-        # bullet setup
         self.bullet_folder = bullet_folder
         self.bullet_size = bullet_size
         self.bullets = []
 
-        # time control
         self.last_attack_time = 0
 
-        # animation / images
         self.frame = None
         self.top_img = None
         self.bottom_img = None
 
-    # ========== LOAD DATA ==========
     def LoadBulletFrames(self):
         """Load sẵn khung hình cho viên đạn"""
         return Bullet(self.bullet_folder, (0,0), (0,0), 0, self.bullet_size).frames
@@ -39,7 +34,7 @@ class Defender:
         """Xác định vùng phòng thủ bằng BFS, gồm các ô lân cận trong phạm vi radius"""
         self.area.clear()
         visited = set()
-        queue = deque([(center[0], center[1], 0)])  # (x, y, khoảng cách)
+        queue = deque([(center[0], center[1], 0)])  
         visited.add(center)
 
         while queue:
@@ -47,10 +42,7 @@ class Defender:
             if dist > radius:
                 continue
 
-            # Thêm ô hiện tại vào vùng
             self.area.append((x, y))
-
-            # Duyệt 8 hướng xung quanh
             for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1),
                         (-1, -1), (-1, 1), (1, -1), (1, 1)]:
                 nx, ny = x + dx, y + dy
@@ -65,7 +57,6 @@ class Defender:
         self.top_img = top_img
         self.bottom_img = bottom_img
 
-    # ========== LOGIC ==========
     def TakeDamage(self, amount):
         """Giảm máu khi bị tấn công"""
         if not self.alive:
@@ -109,9 +100,8 @@ class Defender:
                 print(army_cell in self.area)
                 if army_cell in self.area and self.CanAttack():                
                     self.Attack(army.pixel_pos)
-                    break  # chỉ bắn 1 mục tiêu mỗi lần
+                    break  
 
-    # ========== DRAW ==========
     def DrawSelf(self, display, offset_x, offset_y, cell_w, cell_h):
         if not self.alive:
             return

@@ -19,7 +19,6 @@ class Bullet:
         self.speed = speed
         self.alive = True
 
-        # Tính hướng bay
         dx = self.target[0] - self.pos[0]
         dy = self.target[1] - self.pos[1]
         dist = math.hypot(dx, dy)
@@ -28,14 +27,11 @@ class Bullet:
         else:
             self.direction = (dx / dist, dy / dist)
 
-    # =====================================
-    # LOAD FRAME
-    # =====================================
     def load_frames(self, folder_path, size):
         """Đọc toàn bộ frame ảnh trong thư mục"""
         frames = []
         folder_path = os.path.normpath(folder_path)
-        for i in range(60):  # mặc định 60 frame
+        for i in range(60):  
             file_path = os.path.join(folder_path, f"1_{i}.png")
             if not os.path.exists(file_path):
                 continue
@@ -46,9 +42,6 @@ class Bullet:
             raise ValueError(f"[Bullet] Không tìm thấy frame trong {folder_path}")
         return frames
 
-    # =====================================
-    # UPDATE & DRAW
-    # =====================================
     def move(self):
         """Di chuyển viên đạn theo vector hướng"""
         if not self.alive:
@@ -56,7 +49,6 @@ class Bullet:
         self.pos[0] += self.direction[0] * self.speed
         self.pos[1] += self.direction[1] * self.speed
 
-        # Nếu đến gần mục tiêu thì biến mất
         if math.hypot(self.target[0] - self.pos[0], self.target[1] - self.pos[1]) < self.speed:
             self.alive = False
 

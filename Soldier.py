@@ -89,17 +89,14 @@ class Army:
 
         hp_ratio = max(0, self.hp / self.max_hp)
 
-        # viền đen
         pygame.draw.rect(display, (0, 0, 0), (bar_x - 1, bar_y - 1, bar_width + 2, bar_height + 2))
-        # nền đỏ
         pygame.draw.rect(display, (200, 0, 0), (bar_x, bar_y, bar_width, bar_height))
-        # máu xanh theo % HP
         pygame.draw.rect(display, (0, 200, 0), (bar_x, bar_y, int(bar_width * hp_ratio), bar_height))
 
     def DrawWithHP(self, display, pos, cell_w, cell_h):
         """Vẽ frame + thanh máu"""
         self.DrawFrame(display, pos, cell_w, cell_h)
-        if self.state != "die" and self.hp > 0:   # khi chết thì ẩn máu
+        if self.state != "die" and self.hp > 0:
             self.DrawHP(display, pos, cell_w, cell_h)
 
     def Move(self, display, offset_x, offset_y, cell_w, cell_h):
@@ -159,7 +156,6 @@ class Army:
         self.SetState("die")
         self.DrawFrame(display, pos, cell_w, cell_h)
 
-        # sau khi chạy hết frame chết thì đánh dấu xóa lính
         if self.current_frame == len(self.frames[f"die_{'r' if self.facing_right else 'l'}"]) - 1:
             self.die = True
 
@@ -182,9 +178,8 @@ class Army:
         if self.pixel_pos is None:
             return None
 
-        px, py = self.pixel_pos  # px = horizontal (x), py = vertical (y)
+        px, py = self.pixel_pos
 
-        # Chuyển về tọa độ relative trên bản đồ rồi lấy floor để ra chỉ số ô
         col = int((px - offset_x) // cell_w)
         row = int((py - offset_y) // cell_h)
 

@@ -5,7 +5,7 @@ class DefKing(Defender):
         super().__init__(
             hp=10000,
             damage=300,
-            atk_interval=1000,  # 1 giây giữa mỗi lần bắn
+            atk_interval=1000, 
             pos=pos,
             bullet_folder=bullet_folder,
             bullet_size=bullet_size
