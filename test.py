@@ -92,6 +92,7 @@ while True:
                 new_path = soldier.FindWay(row, col, targets, block)
                 if new_path:
                     soldier.SetPath(new_path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+                    stats[soldier.type_name]["total_path"] += len(soldier.path)
                     soldier.SetState("move")
         else:
             for soldier in soliders:
