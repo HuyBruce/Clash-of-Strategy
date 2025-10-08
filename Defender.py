@@ -91,12 +91,11 @@ class Defender:
             return
 
         for army in alive_armies:
+            if army.die or army.hp <= 0:
+                continue  # bỏ qua lính đã chết
             army_cell = army.GetCell(cell_w, cell_h, MARGIN_X, MARGIN_Y)
-            if army.die:
-                return
-            if army_cell in self.area:
-                if self.CanAttack():
-                    self.Attack(army)
+            if army_cell in self.area and self.CanAttack():
+                self.Attack(army)
                 break
 
     def DrawSelf(self, display, offset_x, offset_y, cell_w, cell_h):

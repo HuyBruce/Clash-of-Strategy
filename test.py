@@ -46,9 +46,32 @@ while True:
                 if j.pos == i.path[len(i.path) - 1]:
                     i.Attack(display, i.pixel_pos, CELL_W, CELL_H, j)
                     if j.hp <= 0:
+                        # --- Trụ bị phá ---
+                        j.Die()  # xóa khỏi defender1/2/3
                         defenders.remove(j)
                         gold += 2500
+
+                        # --- Lính replan tới trụ mới ---
+                        from ValueSetting import defender1, defender2, defender3, block, MARGIN_X, MARGIN_Y, CELL_W, CELL_H
+                        targets = []
+                        if defender1:
+                            targets += defender1
+                        if defender2:
+                            targets += defender2
+                        if defender3:
+                            targets += defender3
+
+                        if targets:
+                            row, col = i.GetCell(CELL_W, CELL_H, MARGIN_X, MARGIN_Y)
+                            new_path = i.FindWay(row, col, targets, block)
+                            if new_path:
+                                i.SetPath(new_path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+                                i.SetState("move")
+                        else:
+                            i.SetState("idle")
+
                         break
+
         if i.path[len(i.path) - 1] not in targets:
             pos = i.GetCell(CELL_W, CELL_H, MARGIN_X, MARGIN_Y)
             i.Die(display, pos, CELL_W, CELL_H)

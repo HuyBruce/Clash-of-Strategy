@@ -45,7 +45,7 @@ class Infantry(Soldier.Army):
 
 class Commander(Soldier.Army):
     def __init__(self):
-        super().__init__( price = 300, hp = 2500, armor = 60, damage = 30, speed = 2)
+        super().__init__( price = 300, hp = 2500, armor = 60, damage = 300, speed = 8)
         self.type_name = "golem"
 
     

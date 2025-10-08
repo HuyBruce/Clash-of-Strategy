@@ -149,26 +149,54 @@ class Army:
 
 
     def Attack(self, display, pos, cell_w, cell_h, defend):
-        if self.die:
+        if self.die or defend is None:
             return
+
         attack_speed = 1500
         current_time = pygame.time.get_ticks()
         if not hasattr(self, "last_attack_time"):
             self.last_attack_time = 0
+
+        # Tốc độ đánh
         if current_time - self.last_attack_time < attack_speed:
             self.SetState("attack")
             self.DrawWithHP(display, pos, cell_w, cell_h)
             return
+
+        # Cập nhật frame attack
         self.last_attack_time = current_time
         self.SetState("attack")
         self.DrawWithHP(display, pos, cell_w, cell_h)
+
+        # Gây sát thương
         defend.hp -= self.damage
         stats[self.type_name]["damage_done"] += self.damage
+
+        # Nếu trụ chết
         if defend.hp <= 0:
-            defend.Die()
-            self.hp = 0
-            self.Die(display, defend.pos, cell_w, cell_h)
-            
+            defend.Die()  # trụ bị xoá khỏi danh sách defender1/2/3
+
+            # --- tìm lại trụ gần nhất còn sống ---
+            from ValueSetting import defender1, defender2, defender3, block, MARGIN_X, MARGIN_Y, CELL_W, CELL_H
+
+            # gom toàn bộ vị trí trụ còn sống
+            targets = []
+            if defender1:
+                targets += defender1
+            if defender2:
+                targets += defender2
+            if defender3:
+                targets += defender3
+
+            # nếu vẫn còn trụ khác -> replan
+            if targets:
+                row, col = self.GetCell(cell_w, cell_h, MARGIN_X, MARGIN_Y)
+                new_path = self.FindWay(row, col, targets, block)
+                if new_path:
+                    self.SetPath(new_path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
+                    self.SetState("move")  # chuyển sang di chuyển tới trụ mới
+            else:
+                self.SetState("idle")
     def Die(self, display, pos, cell_w, cell_h):
         self.SetState("die")
         self.DrawFrame(display, pos, cell_w, cell_h)

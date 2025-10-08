@@ -57,3 +57,18 @@ def DrawStats(display, stats):
         y += row_height
 
     display.blit(panel_surface, (panel_x, panel_y))
+def find_defender_obj(pos, defenders):
+    """
+    Tìm và trả về object Defender tương ứng với vị trí (row, col).
+    Nếu không tìm thấy thì trả về None.
+    """
+    if not defenders or pos is None:
+        return None
+
+    for d in defenders:
+        if not hasattr(d, "pos"):
+            continue
+        if d.pos == pos:
+            return d
+
+    return None
