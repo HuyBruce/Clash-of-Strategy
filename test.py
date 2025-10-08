@@ -5,11 +5,11 @@ from Army import *
 from Spawn import *
 from Soldier import *
 from LogicInLoop import *
-
+from game_menu import GameMenu
 pg.init()
 pg.font.init()
 
-from game_menu import GameMenu
+
 #
 fpsclock = pg.time.Clock()
 fps = 60
@@ -27,7 +27,8 @@ last_unit_type = None
 message = ""
 message_time = 0
 message_duration = 2000
-
+menu = GameMenu(display, fpsclock)
+action = menu.show()
 gold = 1000
 font = pg.font.SysFont("consolas", 24, bold=True)
 
