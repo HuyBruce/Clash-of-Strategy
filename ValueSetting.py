@@ -105,7 +105,8 @@ defender3 = [(7, 9), (10, 12), (7, 11), (9, 9), (9, 10), (10, 10), (10, 9)]
 dangerdef1 = []
 dangerdef2 = []
 dangerdef3 = []
-
+# dùng BFS để xác định phạm vi bắn
+# depth=3 thì sẽ mở rộng ở độ sâu 3 ô từ vị trí defender
 for i in defender1:
     stack = [(0, i)]
     while stack:

@@ -7,6 +7,7 @@ from Soldier import *
 from LogicInLoop import *
 
 
+from game_menu import GameMenu
 fpsclock = pg.time.Clock()
 fps = 60
 selected_center = None
@@ -27,6 +28,17 @@ message_duration = 2000
 gold = 1000
 font = pg.font.SysFont("consolas", 24, bold=True)
 
+pg.init()
+pg.font.init()
+def pixel_to_cell(px, py, offset_x, offset_y, cell_w, cell_h):
+    col = int((px - offset_x) // cell_w)
+    row = int((py - offset_y) // cell_h)
+    return (row, col)
+
+menu = GameMenu(display, fpsclock)  # có thể truyền about_text, howto_text tùy biến
+action = menu.show()
+if action == "quit":
+    pg.quit(); sys.exit()    
 while True:
     SpawnMap(display)
     SpawnWall(display)
@@ -88,6 +100,7 @@ while True:
         pg.quit()
         sys.exit()
 
+    # --- Xử lý sự kiện ---
     for event in pg.event.get():
         if event.type == QUIT:
             pg.quit()
@@ -108,8 +121,10 @@ while True:
             if MARGIN_X <= mx < MARGIN_X + MAP_W and MARGIN_Y <= my < MARGIN_Y + MAP_H:
                 col = (mx - MARGIN_X) // CELL_W
                 row = (my - MARGIN_Y) // CELL_H
-                selected_center = (col * CELL_W + CELL_W // 2,
-                                row * CELL_H + CELL_H // 2)
+                selected_center = (
+                    col * CELL_W + CELL_W // 2,
+                    row * CELL_H + CELL_H // 2
+                )
                 print(f"Click tại ô ({row}, {col}), tâm pixel = {selected_center}")
                 if (row >= 0 and (col < 2 or col > 17)) or (col >= 0 and (row < 2 or row > 17)): 
                     current_time = pg.time.get_ticks()
@@ -161,4 +176,4 @@ while True:
                     last_unit_type = selected_unit
     pg.display.update()
     fpsclock.tick(fps)
-
+    
