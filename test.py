@@ -10,6 +10,7 @@ pg.init()
 pg.font.init()
 
 from game_menu import GameMenu
+#
 fpsclock = pg.time.Clock()
 fps = 60
 
