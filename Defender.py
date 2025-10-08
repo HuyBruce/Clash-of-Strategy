@@ -93,6 +93,7 @@ class Defender:
         for army in alive_armies:
             army_cell = army.GetCell(cell_w, cell_h, MARGIN_X, MARGIN_Y)
             if army.die:
+                self.bullets = set()
                 return
             if army_cell in self.area:
                 if self.CanAttack():

@@ -25,10 +25,10 @@ def DrawStats(display, stats):
     border_color = (255, 255, 255)
     panel_x = 10
     panel_y = 10
-    col_x = [10, 150, 260, 350] 
+    col_x = [10, 150, 260, 350, 450]  # Thêm cột mới
     row_height = 25
-    num_rows = len(stats) + 2 
-    panel_width = 420
+    num_rows = len(stats) + 2
+    panel_width = 520
     panel_height = 40 + num_rows * row_height + 10
 
     panel_surface = pygame.Surface((panel_width, panel_height), pygame.SRCALPHA)
@@ -38,18 +38,23 @@ def DrawStats(display, stats):
     title = font.render("Army Statistics", True, title_color)
     panel_surface.blit(title, (panel_width // 2 - title.get_width() // 2, 5))
 
-    headers = ["Type", "Deployed", "Damage", "Tank"]
+    headers = ["Type", "Deployed", "Damage", "Tank", "Avg Path"]
     for i, h in enumerate(headers):
         txt = font.render(h, True, header_color)
         panel_surface.blit(txt, (col_x[i], 35))
 
     y = 60
     for unit, data in stats.items():
+        avg_path = 0
+        if data["deployed"] > 0:
+            avg_path = data["total_path"] / data["deployed"]
+
         values = [
             unit,
             str(data["deployed"]),
             str(data["damage_done"]),
             str(data["damage_taken"]),
+            f"{avg_path:.1f}",
         ]
         for i, v in enumerate(values):
             txt = font.render(v, True, text_color)

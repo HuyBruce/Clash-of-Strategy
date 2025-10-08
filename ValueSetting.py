@@ -16,11 +16,12 @@ tileset = pg.image.load("img/a.png").convert_alpha()
 
 
 stats = {
-    "wizard": {"deployed": 0, "damage_done": 0, "damage_taken": 0},
-    "golem": {"deployed": 0, "damage_done": 0, "damage_taken": 0},
-    "scout": {"deployed": 0, "damage_done": 0, "damage_taken": 0},
-    "crazy": {"deployed": 0, "damage_done": 0, "damage_taken": 0}
+    "wizard": {"deployed": 0, "damage_done": 0, "damage_taken": 0, "total_path": 0},
+    "golem": {"deployed": 0, "damage_done": 0, "damage_taken": 0, "total_path": 0},
+    "scout": {"deployed": 0, "damage_done": 0, "damage_taken": 0, "total_path": 0},
+    "crazy": {"deployed": 0, "damage_done": 0, "damage_taken": 0, "total_path": 0},
 }
+
 
 def get_tile_image(tile_x, tile_y, scale=(CELL_W, CELL_H)):
     rect = pg.Rect(tile_x * TILE_W, tile_y * TILE_H, TILE_W, TILE_H)

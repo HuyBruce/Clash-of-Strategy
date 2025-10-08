@@ -26,12 +26,13 @@ message_duration = 2000
 
 gold = 1000
 font = pg.font.SysFont("consolas", 24, bold=True)
+
 while True:
     SpawnMap(display)
     SpawnWall(display)
     SpawnStone(display)
     DrawDef(display, defenders, soliders)
-    for i in soliders[:]:
+    for i in soliders[:]:  # dùng [:] để tránh lỗi khi remove trong lúc lặp
         if i.die:
             soliders.remove(i)
             continue
@@ -40,18 +41,32 @@ while True:
 
         if i.hp <= 0:
             i.Die(display, i.pixel_pos, CELL_W, CELL_H)
+            soliders.remove(i)
             continue
+
+        # Nếu lính tới cuối đường đi
         if len(i.path) - 1 == i.target_index:
             for j in defenders[:]:
-                if j.pos == i.path[len(i.path) - 1]:
+                if j.pos == i.path[-1]:
                     i.Attack(display, i.pixel_pos, CELL_W, CELL_H, j)
+
                     if j.hp <= 0:
+                        # Khi trụ bị phá
                         defenders.remove(j)
                         gold += 2500
-                        break
-        if i.path[len(i.path) - 1] not in targets:
-            pos = i.GetCell(CELL_W, CELL_H, MARGIN_X, MARGIN_Y)
-            i.Die(display, pos, CELL_W, CELL_H)
+
+                        # ⚔️ Giết tất cả lính đang tấn công hoặc có đường đi vào trụ đó
+                        for s in soliders[:]:
+                            if len(s.path) > 0 and s.path[-1] == j.pos:
+                                s.Die(display, s.pixel_pos, CELL_W, CELL_H)
+                                soliders.remove(s)
+
+                        # 🧱 Ngừng bắn của trụ đó (nếu trụ có đạn đang bắn)
+                        if hasattr(j, "projectiles"):
+                            j.projectiles.clear()  # Xóa hết đạn còn bay
+
+                        break  # Thoát khỏi vòng for defenders
+
 
     DrawStats(display, stats)
     gold_text = font.render(f"Gold: {gold}", True, (255, 215, 0))
@@ -140,6 +155,7 @@ while True:
                     gold -= new_soldier.price
                     soliders.append(new_soldier)
                     stats[selected_unit]["deployed"] += 1
+                    stats[selected_unit]["total_path"] += len(new_soldier.path)
                     message = ""
                     last_spawn_time = current_time
                     last_unit_type = selected_unit

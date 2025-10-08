@@ -166,8 +166,8 @@ class Army:
         stats[self.type_name]["damage_done"] += self.damage
         if defend.hp <= 0:
             defend.Die()
-            self.hp = 0
-            self.Die(display, defend.pos, cell_w, cell_h)
+            #self.hp = 0
+            #self.Die(display, defend.pos, cell_w, cell_h)
             
     def Die(self, display, pos, cell_w, cell_h):
         self.SetState("die")
