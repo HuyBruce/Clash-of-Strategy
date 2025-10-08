@@ -41,7 +41,7 @@ while True:
     # Danh sách tạm để xóa an toàn
     dead_soldiers = []
     dead_towers = []
-
+#
     for i in soliders:
         if i.die:
             dead_soldiers.append(i)
