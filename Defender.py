@@ -92,7 +92,7 @@ class Defender:
 
         for army in alive_armies:
             if army.die or army.hp <= 0:
-                continue  # bỏ qua lính đã chết
+                continue
             army_cell = army.GetCell(cell_w, cell_h, MARGIN_X, MARGIN_Y)
             if army_cell in self.area and self.CanAttack():
                 self.Attack(army)

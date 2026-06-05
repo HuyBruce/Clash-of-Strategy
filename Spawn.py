@@ -6,11 +6,15 @@ from DefendType import *
 
 
 def SpawnMap(display):
-    display.fill((255,255,255))
+    display.fill((23, 27, 33))
+
+    map_shadow = pg.Rect(MARGIN_X, MARGIN_Y, MAP_W, MAP_H).inflate(24, 24)
+    pg.draw.rect(display, (0, 0, 0), map_shadow.move(0, 8), border_radius=12)
+    pg.draw.rect(display, (42, 48, 56), map_shadow, border_radius=12)
 
     display.blit(grid_surface, (MARGIN_X, MARGIN_Y))
 
-    pg.draw.rect(display, (0, 0 ,0), (MARGIN_X, MARGIN_Y, MAP_W, MAP_H), 2)
+    pg.draw.rect(display, (16, 18, 22), (MARGIN_X, MARGIN_Y, MAP_W, MAP_H), 2)
 
     for i in range(ROWS):
         for j in range(COLS):
@@ -67,13 +71,18 @@ def SpawnStone(display):
         draw_tile(display, tile9, i[0], i[1])
 
 
+def _unit_size(multiplier):
+    size = max(44, int(CELL_W * multiplier))
+    return (size, size)
+
+
 def SpawnCrazy(position):
     row, col = position
 
     soldier = Crazy()
-    soldier.GetFrames("move", "img/Crazy/Move", 19, (90, 90))
-    soldier.GetFrames("attack", "img/Crazy/Attack", 26, (90, 90))
-    soldier.GetFrames("die", "img/Crazy/Dead", 24, (90, 90))
+    soldier.GetFrames("move", "img/Crazy/Move", 19, _unit_size(1.8))
+    soldier.GetFrames("attack", "img/Crazy/Attack", 26, _unit_size(1.8))
+    soldier.GetFrames("die", "img/Crazy/Dead", 24, _unit_size(1.8))
     targets = []
     if defender1:
         targets += defender1
@@ -93,9 +102,9 @@ def SpawnGolem(position):
     row, col = position
 
     soldier = Commander()
-    soldier.GetFrames("move", "img/GolemAsao/Move", 29, (100, 100))
-    soldier.GetFrames("attack", "img/GolemAsao/Attack", 26, (100, 100))
-    soldier.GetFrames("die", "img/GolemAsao/Dead", 26, (100, 100))
+    soldier.GetFrames("move", "img/GolemAsao/Move", 29, _unit_size(2.1))
+    soldier.GetFrames("attack", "img/GolemAsao/Attack", 26, _unit_size(2.1))
+    soldier.GetFrames("die", "img/GolemAsao/Dead", 26, _unit_size(2.1))
 
     targets = []
     if defender1:
@@ -116,9 +125,9 @@ def SpawnScout(position):
     row, col = position
 
     soldier = Scout()
-    soldier.GetFrames("move", "img/Scout/Move", 20, (100, 100))
-    soldier.GetFrames("attack", "img/Scout/Attack", 6, (100, 100))
-    soldier.GetFrames("die", "img/Scout/Dead", 19, (100, 100))
+    soldier.GetFrames("move", "img/Scout/Move", 20, _unit_size(1.9))
+    soldier.GetFrames("attack", "img/Scout/Attack", 6, _unit_size(1.9))
+    soldier.GetFrames("die", "img/Scout/Dead", 19, _unit_size(1.9))
 
     targets = []
     if defender1:
@@ -139,9 +148,9 @@ def SpawnWizard(position):
     row, col = position
 
     soldier = Infantry()
-    soldier.GetFrames("move", "img/Wizard/Move", 8, (200, 200),)
-    soldier.GetFrames("attack", "img/Wizard/Attack", 8, (200, 200))
-    soldier.GetFrames("die", "img/Wizard/Dead", 7, (100, 100),)
+    soldier.GetFrames("move", "img/Wizard/Move", 8, _unit_size(2.4),)
+    soldier.GetFrames("attack", "img/Wizard/Attack", 8, _unit_size(2.4))
+    soldier.GetFrames("die", "img/Wizard/Dead", 7, _unit_size(1.9),)
 
     targets = []
     if defender1:

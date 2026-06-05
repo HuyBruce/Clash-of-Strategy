@@ -1,252 +1,219 @@
-# =================== game_menu.py ===================
-# -*- coding: utf-8 -*-
-import sys
 import os
-import pygame as pg
-FONT_PATH = os.path.join(os.path.dirname(__file__), "font", "Roboto-Regular.ttf")
-class GameMenu:
-    # ----- Màu sắc -----
-    COLOR_BG   = (18, 18, 18)
-    COLOR_BTN  = (0, 0, 0, 170)     # nền nút trong suốt nhẹ (RGBA)
-    COLOR_HOV  = (0, 0, 0, 210)     # hover đậm hơn
-    COLOR_TXT  = (235, 235, 235)
-    COLOR_ACC  = (120, 180, 255)
+import sys
 
-    # ----- Bố cục nút: cột bên phải -----
-    BTN_W = 420
-    BTN_H = 80
-    BTN_GAP = 24
-    BTN_COL_X_RATIO = 0.73  # cột nút phía phải (0..1)
+import pygame as pg
+
+
+FONT_PATH = os.path.join(os.path.dirname(__file__), "font", "Roboto-Regular.ttf")
+
+
+class GameMenu:
+    BG = (18, 22, 28)
+    PANEL = (16, 19, 24, 218)
+    PANEL_BORDER = (87, 98, 112)
+    TEXT = (242, 245, 248)
+    MUTED = (182, 191, 201)
+    ACCENT = (244, 178, 56)
+    BUTTON = (38, 44, 52)
+    BUTTON_HOVER = (58, 68, 80)
+    BUTTON_BORDER = (120, 138, 158)
+    DANGER = (190, 62, 62)
+    DANGER_HOVER = (220, 78, 78)
 
     class Button:
-        def __init__(self, rect, text, font):
+        def __init__(self, rect, text, font, danger=False):
             self.rect = pg.Rect(rect)
             self.text = text
             self.font = font
-
-        def draw(self, surf, hover_rgba, normal_rgba, text_color):
-            is_hover = self.rect.collidepoint(pg.mouse.get_pos())
-            rgba = hover_rgba if is_hover else normal_rgba
-            # vẽ nền trong suốt
-            btn_surface = pg.Surface(self.rect.size, pg.SRCALPHA)
-            pg.draw.rect(btn_surface, rgba, btn_surface.get_rect(), border_radius=16)
-            # đổ bóng nhẹ
-            shadow = pg.Surface(self.rect.size, pg.SRCALPHA)
-            pg.draw.rect(shadow, (0,0,0,100), shadow.get_rect(), border_radius=16)
-            surf.blit(shadow, (self.rect.x+2, self.rect.y+4))
-            surf.blit(btn_surface, self.rect.topleft)
-
-            label = self.font.render(self.text, True, text_color)
-            surf.blit(label, label.get_rect(center=self.rect.center))
-            return is_hover
+            self.danger = danger
 
         def clicked(self, event):
-            return (event.type == pg.MOUSEBUTTONDOWN and event.button == 1 and self.rect.collidepoint(event.pos))
+            return (
+                event.type == pg.MOUSEBUTTONDOWN
+                and event.button == 1
+                and self.rect.collidepoint(event.pos)
+            )
 
-    def __init__(self, display, fpsclock, title="Clash of Strategy — Menu",
-                 about_text=None, howto_text=None):
+        def draw(self, surf):
+            hover = self.rect.collidepoint(pg.mouse.get_pos())
+            bg = GameMenu.DANGER_HOVER if self.danger and hover else GameMenu.DANGER
+            if not self.danger:
+                bg = GameMenu.BUTTON_HOVER if hover else GameMenu.BUTTON
+
+            shadow = self.rect.move(0, 4)
+            pg.draw.rect(surf, (0, 0, 0, 90), shadow, border_radius=8)
+            pg.draw.rect(surf, bg, self.rect, border_radius=8)
+            pg.draw.rect(surf, GameMenu.BUTTON_BORDER, self.rect, width=2, border_radius=8)
+
+            label = self.font.render(self.text, True, GameMenu.TEXT)
+            surf.blit(label, label.get_rect(center=self.rect.center))
+
+    def __init__(self, display, fpsclock, title="Clash of Strategy"):
         self.display = display
         self.fpsclock = fpsclock
         self.title = title
+        self.bg_image = self._load_background()
 
-        # ==== Load background dùng cho cả Menu & Panel ====
-        self.bg_image = None
+        w, _ = self.display.get_size()
+        self.title_font = self._font(52 if w < 1100 else 72, bold=True)
+        self.subtitle_font = self._font(22 if w < 1100 else 28)
+        self.btn_font = self._font(26 if w < 1100 else 34, bold=True)
+        self.body_font = self._font(20 if w < 1100 else 25)
+        self.small_font = self._font(17 if w < 1100 else 21)
+
+        self._build_layout()
+
+    def _font(self, size, bold=False):
         try:
-            path = "./img/background2.png"
-            if os.path.exists(path):
-                img = pg.image.load(path).convert()
-                self.bg_image = pg.transform.scale(img, display.get_size())
-            else:
-                print("⚠ Không tìm thấy background:", path)
-        except Exception as e:
-            print("⚠ Không thể load ảnh background:", e)
+            return pg.font.Font(FONT_PATH, size)
+        except Exception:
+            return pg.font.SysFont("arial", size, bold=bold)
 
-        # ==== Nội dung ====
-        self.about_text = about_text or (
-            "GIỚI THIỆU TRÒ CHƠI\n"
-            "\n"
-            "Chào mừng bạn đến với Clash of Strategy — tựa game đòi hỏi tư duy chiến thuật, "
-            "nơi mỗi quyết định đều ảnh hưởng trực tiếp đến chiến thắng.\n"
-            "\n"
-            "Trò chơi yêu cầu người chơi lựa chọn cách đặt quân hợp lý dựa trên đặc điểm và sức mạnh "
-            "của từng loại lính, nhằm tối đa hóa sát thương và giảm thiểu thiệt hại trước hệ thống "
-            "phòng thủ của địch.\n"
-            "\n"
-            "Bạn GIÀNH CHIẾN THẮNG khi phá hủy toàn bộ công trình phòng thủ của đối phương.\n"
-            "Bạn THẤT BẠI nếu đã dùng hết ngân sách nhưng vẫn chưa phá được các trụ địch.\n"
-            "\n"
-            "Hãy lập kế hoạch cẩn thận, tính toán thời điểm ra quân và phát huy chiến thuật cá nhân.\n"
-            "\n"
-            "THÔNG SỐ QUÂN LÍNH\n"
-            "\n"
-            "• WIZARD — Pháp sư tấn công phép thuật tầm xa\n"
-            "  Tốc độ: 4 | Sát thương: 70 | Máu: 600 | Giá: 150 vàng\n"
-            "\n"
-            "• GOLEM — Khổng lồ đá, khả năng chống chịu mạnh\n"
-            "  Tốc độ: 2 | Sát thương: 30 | Máu: 2500 | Giá: 300 vàng\n"
-            "\n"
-            "• SCOUT — Trinh sát nhanh nhẹn, phù hợp phá công trình nhỏ\n"
-            "  Tốc độ: 3 | Sát thương: 50 | Máu: 1500  | Giá: 200 vàng\n"
-            "\n"
-            "• CRAZY — Chiến binh liều lĩnh, sát thương cao nhưng máu thấp\n"
-            "  Tốc độ: 7 | Sát thương: 40 | Máu: 400  | Giá: 120 vàng\n"
-            "\n"
-            "Hãy tận dụng sức mạnh riêng của từng tướng để tạo nên đội hình bất khả chiến bại!"
-        )
-
-        self.howto_text = howto_text or (
-             "Bạn sẽ được cho 1 lượng vàng nhất định và bạn sẽ dùng nó để mua các quân lính \n"
-            "- Phím 1/2/3/4 để chọn loại quân.\n"
-                "1:wizard \n"
-                "2:golem \n"
-                "3:scout \n"
-                "4:crazy \n"
-            "- Click vào vùng ngoài tường để thả quân.\n"
-            "- Quân sẽ di chuyển theo path; hết path sẽ chuyển sang Attack.\n"
-            "- Danger zones (def1/2/3) trừ máu theo armor.\n"
-        )
-
-        # ==== Fonts (ưu tiên Arial hỗ trợ tiếng Việt) ====
+    def _load_background(self):
+        path = os.path.join(os.path.dirname(__file__), "img", "background2.png")
+        if not os.path.exists(path):
+            return None
         try:
-           # Ưu tiên font có hỗ trợ tiếng Việt
-            self.title_font = pg.font.Font(FONT_PATH, 64)
-            self.btn_font   = pg.font.Font(FONT_PATH, 38)
-            self.hint_font  = pg.font.Font(FONT_PATH, 22)
-            self.body_font  = pg.font.Font(FONT_PATH, 28)
+            return pg.image.load(path).convert()
+        except Exception:
+            return None
 
-        except Exception as e:
-            self.title_font = pg.font.SysFont("arial", 64, bold=True)
-            self.btn_font   = pg.font.SysFont("arial", 38, bold=True)
-            self.hint_font  = pg.font.SysFont("arial", 22)
-            self.body_font  = pg.font.SysFont("arial", 28)
+    def _build_layout(self):
+        w, h = self.display.get_size()
+        margin = max(28, int(w * 0.05))
+        btn_w = min(360, max(260, int(w * 0.33)))
+        btn_h = 56 if w < 1100 else 64
+        gap = 14 if w < 1100 else 18
+        x = w - btn_w - margin
+        y = h // 2 - (btn_h * 4 + gap * 3) // 2
 
-        # ==== Buttons layout (cột bên phải) ====
-        W, H = self.display.get_size()
-        bw, bh, gap = self.BTN_W, self.BTN_H, self.BTN_GAP
-        col_x = int(W * self.BTN_COL_X_RATIO) - bw // 2
-        start_y = H//2 - (bh*4 + gap*3)//2  # căn giữa theo chiều dọc
-
+        panel_w = max(360, x - margin * 2)
+        panel_h = min(560, h - 150)
+        self.left_panel = pg.Rect(margin, 96, panel_w, panel_h)
         self.buttons = {
-            "Start"    : self.Button((col_x, start_y + (bh+gap)*0, bw, bh), "Start", self.btn_font),
-            "About"    : self.Button((col_x, start_y + (bh+gap)*1, bw, bh), "About", self.btn_font),
-            "HowToPlay": self.Button((col_x, start_y + (bh+gap)*2, bw, bh), "How to play", self.btn_font),
-            "Exit"     : self.Button((col_x, start_y + (bh+gap)*3, bw, bh), "Exit", self.btn_font),
+            "start": self.Button((x, y, btn_w, btn_h), "Start Game", self.btn_font),
+            "how": self.Button((x, y + (btn_h + gap), btn_w, btn_h), "How To Play", self.btn_font),
+            "about": self.Button((x, y + (btn_h + gap) * 2, btn_w, btn_h), "About", self.btn_font),
+            "exit": self.Button((x, y + (btn_h + gap) * 3, btn_w, btn_h), "Exit", self.btn_font, danger=True),
         }
 
-    # ---------- API công khai ----------
     def show(self):
-        """Hiện menu cho đến khi người dùng Start hoặc Quit. Trả về: 'start' hoặc 'quit'"""
         while True:
             for event in pg.event.get():
                 if event.type == pg.QUIT:
                     return "quit"
                 if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:
                     return "quit"
-
-                if self.buttons["Start"].clicked(event):
+                if self.buttons["start"].clicked(event):
                     return "start"
-                if self.buttons["About"].clicked(event):
-                    self._panel_screen("About", self.about_text)
-                if self.buttons["HowToPlay"].clicked(event):
-                    self._panel_screen("How to Play", self.howto_text)
-                if self.buttons["Exit"].clicked(event):
+                if self.buttons["how"].clicked(event):
+                    self._panel_screen("How To Play", self._how_to_play_lines())
+                if self.buttons["about"].clicked(event):
+                    self._panel_screen("About", self._about_lines())
+                if self.buttons["exit"].clicked(event):
                     return "quit"
 
             self._draw_menu()
             pg.display.flip()
             self.fpsclock.tick(60)
 
-    # ---------- Helpers nội bộ ----------
-    def _blit_background(self, alpha=0):
-        """Vẽ background + overlay mờ (alpha 0..255)."""
-        if self.bg_image:
-            if self.bg_image.get_size() != self.display.get_size():
-                self.bg_image = pg.transform.scale(self.bg_image, self.display.get_size())
-            self.display.blit(self.bg_image, (0, 0))
-            if alpha > 0:
-                overlay = pg.Surface(self.display.get_size(), pg.SRCALPHA)
-                overlay.fill((0, 0, 0, alpha))
-                self.display.blit(overlay, (0, 0))
-        else:
-            self.display.fill(self.COLOR_BG)
-
     def _draw_menu(self):
-        W, H = self.display.get_size()
-        # nền + phủ mờ nhẹ để nút/tiêu đề nổi bật
-        self._blit_background(alpha=90)
+        w, h = self.display.get_size()
+        self._draw_background(150)
 
-        # Tiêu đề trên cùng (trái hoặc giữa tuỳ bạn thích)
-        title_surf = self.title_font.render(self.title, True, self.COLOR_ACC)
-        self.display.blit(title_surf, title_surf.get_rect(center=(W//2, H//2 - 260)))
+        pg.draw.rect(self.display, self.PANEL, self.left_panel, border_radius=8)
+        pg.draw.rect(self.display, self.PANEL_BORDER, self.left_panel, width=2, border_radius=8)
 
-        # Cột nút bên phải
-        for b in self.buttons.values():
-            b.draw(self.display, self.COLOR_HOV, self.COLOR_BTN, self.COLOR_TXT)
+        x = self.left_panel.x + 42
+        y = self.left_panel.y + 58
+        title = self.title_font.render(self.title, True, self.ACCENT)
+        self.display.blit(title, (x, y))
 
-        # Hint
-        hint = self.hint_font.render("ESC để thoát nhanh", True, (220, 220, 220))
-        self.display.blit(hint, (16, H - 28))
+        subtitle_text = "Build. Attack. Win." if w < 1100 else "Build an army. Break the defense. Win the base."
+        subtitle = self.subtitle_font.render(subtitle_text, True, self.TEXT)
+        self.display.blit(subtitle, (x, y + 92))
 
-    def _panel_screen(self, title, body):
-        W, H = self.display.get_size()
-        font_title = pg.font.SysFont("arial", 54, bold=True) if pg.font else self.title_font
-        font_body  = self.body_font
-        back_btn   = self.Button((W//2 - 80, H - 90, 160, 48), "Back (Esc)", self.btn_font)
+        lines = [
+            "Controls:",
+            "1 - Wizard     150 gold",
+            "2 - Golem      300 gold",
+            "3 - Scout      200 gold",
+            "4 - Crazy      120 gold",
+            "",
+            "Click outside the wall to deploy selected troops.",
+            "Destroy every tower to win.",
+        ]
+        self._draw_lines(lines, x, y + 180, self.body_font, self.MUTED, line_h=36)
 
-        # Panel rect
-        panel_w, panel_h = int(W*0.82), int(H*0.76)
-        panel = pg.Rect(0, 0, panel_w, panel_h)
-        panel.center = (W//2, H//2)
+        for button in self.buttons.values():
+            button.draw(self.display)
 
-        # Pre-wrap text
-        lines = self._wrap_text(body, font_body, panel_w - 48)
+        hint = self.small_font.render("Esc also exits", True, self.MUTED)
+        self.display.blit(hint, (24, self.display.get_height() - 36))
+
+    def _draw_background(self, alpha):
+        if self.bg_image:
+            bg = pg.transform.smoothscale(self.bg_image, self.display.get_size())
+            self.display.blit(bg, (0, 0))
+        else:
+            self.display.fill(self.BG)
+
+        overlay = pg.Surface(self.display.get_size(), pg.SRCALPHA)
+        overlay.fill((0, 0, 0, alpha))
+        self.display.blit(overlay, (0, 0))
+
+    def _panel_screen(self, title, lines):
+        w, h = self.display.get_size()
+        panel = pg.Rect(0, 0, int(w * 0.7), int(h * 0.68))
+        panel.center = (w // 2, h // 2)
+        back_btn = self.Button((panel.centerx - 110, panel.bottom - 88, 220, 56), "Back", self.btn_font)
 
         while True:
             for event in pg.event.get():
                 if event.type == pg.QUIT:
-                    pg.quit(); sys.exit()
+                    pg.quit()
+                    sys.exit()
                 if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:
                     return
                 if back_btn.clicked(event):
                     return
 
-            # Nền + overlay đậm hơn trong panel
-            self._blit_background(alpha=150)
+            self._draw_background(175)
+            pg.draw.rect(self.display, self.PANEL, panel, border_radius=8)
+            pg.draw.rect(self.display, self.PANEL_BORDER, panel, width=2, border_radius=8)
 
-            # Panel
-            pg.draw.rect(self.display, (28,28,28), panel, border_radius=18)
-            pg.draw.rect(self.display, (70,70,70), panel, width=2, border_radius=18)
+            title_surf = self.title_font.render(title, True, self.ACCENT)
+            self.display.blit(title_surf, (panel.x + 46, panel.y + 34))
+            self._draw_lines(lines, panel.x + 52, panel.y + 138, self.body_font, self.TEXT, line_h=34)
 
-            title_surf = font_title.render(title, True, self.COLOR_ACC)
-            self.display.blit(title_surf, (panel.x + 24, panel.y + 20))
-
-            y = panel.y + 90
-            for line in lines:
-                self.display.blit(font_body.render(line, True, self.COLOR_TXT), (panel.x + 24, y))
-                y += 32
-
-            back_btn.draw(self.display, (0,0,0,210), (0,0,0,170), self.COLOR_TXT)
+            back_btn.draw(self.display)
             pg.display.flip()
             self.fpsclock.tick(60)
 
-    @staticmethod
-    def _wrap_text(text, font, max_width):
-        lines = []
-        for paragraph in text.split("\n"):
-            words = paragraph.split(" ")
-            cur = ""
-            for w in words:
-                test = (cur + " " + w).strip()
-                if font.size(test)[0] <= max_width:
-                    cur = test
-                else:
-                    if cur:
-                        lines.append(cur)
-                    cur = w
-            if cur:
-                lines.append(cur)
-        return lines
-    
-  
+    def _draw_lines(self, lines, x, y, font, color, line_h):
+        for line in lines:
+            text = font.render(line, True, color)
+            self.display.blit(text, (x, y))
+            y += line_h
 
-# =================== /game_menu.py ===================
+    @staticmethod
+    def _how_to_play_lines():
+        return [
+            "Choose a unit with keys 1, 2, 3, or 4.",
+            "Click a valid outer cell to deploy that unit.",
+            "Each unit costs gold, so plan before spawning.",
+            "Units find a path and attack the nearest tower.",
+            "Destroy all towers to win the match.",
+            "Use Esc or the Exit button to leave.",
+        ]
+
+    @staticmethod
+    def _about_lines():
+        return [
+            "A small strategy game made with Python and Pygame.",
+            "The goal is to test path finding and troop deployment.",
+            "Wizard: ranged damage.",
+            "Golem: high health.",
+            "Scout: balanced and quick.",
+            "Crazy: fast and cheap.",
+        ]

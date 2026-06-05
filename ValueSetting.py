@@ -1,16 +1,25 @@
 import pygame as pg
 pg.init()
 
-MAP_W, MAP_H = 1000, 1000
 ROWS, COLS = 20, 20
-CELL_W, CELL_H = MAP_W // COLS, MAP_H // ROWS  
+screen_info = pg.display.Info()
+SCREEN_W = screen_info.current_w or 1366
+SCREEN_H = screen_info.current_h or 768
 
-WIN_W, WIN_H = 2000, 1100
-MARGIN_X = (WIN_W - MAP_W) // 2   # = 500
-MARGIN_Y = (WIN_H - MAP_H) // 2   # = 50
+WIN_W = max(760, min(1600, SCREEN_W - 80))
+WIN_H = max(620, min(920, SCREEN_H - 100))
+
+HUD_TOP = 64
+HUD_BOTTOM = 98
+target_map_size = min(900, WIN_W - 80, WIN_H - HUD_TOP - HUD_BOTTOM)
+CELL_W = CELL_H = max(20, target_map_size // COLS)
+MAP_W, MAP_H = CELL_W * COLS, CELL_H * ROWS
+
+MARGIN_X = (WIN_W - MAP_W) // 2
+MARGIN_Y = HUD_TOP
 TILE_W, TILE_H = 32, 32
 display = pg.display.set_mode((WIN_W, WIN_H))
-pg.display.set_caption("Clash of Clans shopee")
+pg.display.set_caption("Clash of Strategy")
 tileset = pg.image.load("img/a.png").convert_alpha()
 
 
@@ -105,8 +114,7 @@ defender3 = [ (7, 11), (9, 9), (9, 10), (10, 10), (10, 9)]
 dangerdef1 = []
 dangerdef2 = []
 dangerdef3 = []
-# dùng BFS để xác định phạm vi bắn
-# depth=3 thì sẽ mở rộng ở độ sâu 3 ô từ vị trí defender
+# Build tower attack ranges with breadth-first expansion.
 for i in defender1:
     stack = [(0, i)]
     while stack:
@@ -149,4 +157,3 @@ if defender2:
     targets += defender2
 if defender3:
     targets += defender3
-print("Ok")

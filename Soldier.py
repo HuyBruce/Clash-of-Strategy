@@ -38,14 +38,14 @@ class Army:
         for i in range(frame_count):
             file_path = os.path.join(base, f"{i}.png")
             if not os.path.exists(file_path):
-                print(f"[Army] Không tìm thấy frame: {file_path}")
+                print(f"[Army] Missing animation frame: {file_path}")
                 continue
             img = pygame.image.load(file_path).convert_alpha()
             img = pygame.transform.scale(img, size)
             frames_r.append(img)
 
         if not frames_r:
-            raise ValueError(f"Không load được frame nào cho {action} từ {link}")
+            raise ValueError(f"No animation frames loaded for {action} from {link}")
 
         self.frames[f"{action}_r"] = frames_r
         self.frames[f"{action}_l"] = [pygame.transform.flip(f, True, False) for f in frames_r]
@@ -157,29 +157,27 @@ class Army:
         if not hasattr(self, "last_attack_time"):
             self.last_attack_time = 0
 
-        # Tốc độ đánh
+        # Attack cooldown
         if current_time - self.last_attack_time < attack_speed:
             self.SetState("attack")
             self.DrawWithHP(display, pos, cell_w, cell_h)
             return
 
-        # Cập nhật frame attack
+        # Update attack animation
         self.last_attack_time = current_time
         self.SetState("attack")
         self.DrawWithHP(display, pos, cell_w, cell_h)
 
-        # Gây sát thương
+        # Apply damage
         defend.hp -= self.damage
         stats[self.type_name]["damage_done"] += self.damage
 
-        # Nếu trụ chết
+        # If the tower is destroyed, re-plan toward the next active tower.
         if defend.hp <= 0:
-            defend.Die()  # trụ bị xoá khỏi danh sách defender1/2/3
+            defend.Die()
 
-            # --- tìm lại trụ gần nhất còn sống ---
             from ValueSetting import defender1, defender2, defender3, block, MARGIN_X, MARGIN_Y, CELL_W, CELL_H
 
-            # gom toàn bộ vị trí trụ còn sống
             targets = []
             if defender1:
                 targets += defender1
@@ -188,13 +186,12 @@ class Army:
             if defender3:
                 targets += defender3
 
-            # nếu vẫn còn trụ khác -> replan
             if targets:
                 row, col = self.GetCell(cell_w, cell_h, MARGIN_X, MARGIN_Y)
                 new_path = self.FindWay(row, col, targets, block)
                 if new_path:
                     self.SetPath(new_path, MARGIN_X, MARGIN_Y, CELL_W, CELL_H)
-                    self.SetState("move")  # chuyển sang di chuyển tới trụ mới
+                    self.SetState("move")
             else:
                 self.SetState("idle")
     def Die(self, display, pos, cell_w, cell_h):

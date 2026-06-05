@@ -33,7 +33,7 @@ class Bullet:
             img = pygame.transform.scale(img, size)
             frames.append(img)
         if not frames:
-            raise ValueError(f"[Bullet] Không tìm thấy frame trong {folder_path}")
+            raise ValueError(f"[Bullet] No frames found in {folder_path}")
         return frames
 
     def move(self):

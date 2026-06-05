@@ -1,26 +1,8 @@
-import sys
-import pygame as pg
-from pygame.locals import *
+import os
+import runpy
 
-pg.init()
 
-White = (255,255,255)
-
-display = pg.display.set_mode((1500, 1000))
-pg.display.set_caption("Clash of Clans shopee")
-
-fpsclock = pg.time.Clock()
-fps = 300
-
-while True:
-    display.fill(White)
-
-    for event in pg.event.get():
-        if event.type == QUIT:
-            pg.quit()
-            sys.exit()
-
-    
-
-    pg.display.update()
-    fpsclock.tick(fps)
+if __name__ == "__main__":
+    project_dir = os.path.dirname(os.path.abspath(__file__))
+    os.chdir(project_dir)
+    runpy.run_path(os.path.join(project_dir, "game.py"), run_name="__main__")
