@@ -109,5 +109,4 @@ See:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): technical design notes
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md): AI benchmark details
-- [docs/CV_REVIEW.md](docs/CV_REVIEW.md): CV positioning and interview pitch
 - [docs/PORTFOLIO.md](docs/PORTFOLIO.md): concise portfolio summary
