@@ -25,7 +25,3 @@ Headless planning benchmark with a 1000-gold budget:
 | Random baseline            |           6 |              6 |           9000 |    16.83 |             80 | 15476.0 |
 
 Captured tower value lift: 11.11%. Score lift vs random baseline: 2.33%.
-
-## Suggested CV Bullet
-
-Built a Python/Pygame real-time strategy simulation with A\* pathfinding, a role-aware troop-deployment AI agent, seeded random-baseline evaluation, 11.11% higher captured tower value, responsive UI, animated combat, unit tests, and CI-backed project hygiene.
